@@ -752,6 +752,23 @@ export default function AdminContentPage() {
           </div>
         </section>
 
+        {/* Site Theme Section */}
+        <section className="bg-[var(--color-bg-secondary)] border border-glass-white-10 rounded-[var(--radius-lg)] p-6">
+          <h2 className="text-lg font-semibold text-text-primary mb-1">ثيم الموقع</h2>
+          <p className="text-text-secondary text-xs mb-4">اختر الثيم الذي يظهر لكل الزوار، ثم احفظ التغييرات.</p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {([['modern', 'الثيم الحديث'], ['classic', 'الثيم القديم']] as const).map(([value, label]) => {
+              const active = (content.theme.design || 'modern') === value;
+              return (
+                <button key={value} type="button" aria-pressed={active} onClick={() => updateField('theme', 'design', value)}
+                  className={`p-4 rounded-[var(--radius-md)] border-2 font-bold text-text-primary ${active ? 'border-accent' : 'border-glass-white-10'}`}>
+                  {label}{active && ' ✓'}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Site Colors Section */}
         <section className="bg-[var(--color-bg-secondary)] border border-glass-white-10 backdrop-blur-xl rounded-[var(--radius-lg)] p-6">
           <h2 className="text-lg font-semibold text-text-primary mb-1">ألوان الموقع</h2>

@@ -24,6 +24,7 @@ export interface ISiteContent extends Document {
   theme: {
     accentColor?: string;
     navyColor?: string;
+    design?: 'modern' | 'classic';
   };
 
   quranWidget: {
@@ -151,6 +152,7 @@ const SiteContentSchema = new Schema<ISiteContent>(
     theme: {
       accentColor: { type: String, default: '' },
       navyColor: { type: String, default: '' },
+      design: { type: String, enum: ['modern', 'classic'], default: 'modern' },
     },
     quranWidget: {
       selectedAyahId: { type: String, default: '' },

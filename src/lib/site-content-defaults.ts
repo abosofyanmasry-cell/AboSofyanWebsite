@@ -13,6 +13,8 @@ export const DEFAULT_SITE_CONTENT = {
     // فاضي = استخدام الألوان الافتراضية للموقع (برتقالي/كحلي)
     accentColor: '' as string,
     navyColor: '' as string,
+    // ثيم الموقع الذي يراه كل الزوار: الحديث أو القديم
+    design: 'modern' as 'modern' | 'classic',
   },
   quranWidget: {
     // فارغ = عرض عشوائي من كل الآيات المتوفرة (السلوك الافتراضي)

@@ -298,3 +298,38 @@ export async function markCommentsSeen(): Promise<void> {
     console.error('[markCommentsSeen] Error:', err);
   }
 }
+
+export interface PendingQuestionDTO {
+  id: string;
+  courseId: string;
+  courseSlug: string;
+  lessonId: string;
+  userName: string;
+  text: string;
+  createdAt: string;
+}
+
+/** أسئلة الطلاب التي لم يرد عليها أحد من طاقم الإشراف. null = غير مصرح أو حدث خطأ */
+export async function getPendingQuestions(): Promise<PendingQuestionDTO[] | null> {
+  try {
+    if (!(await isCurrentUserStaff())) return null;
+    await connectToDatabase();
+    const answered = await LessonComment.distinct('parentId', { isAdmin: true, parentId: { $ne: null } });
+    const docs = await LessonComment.find({ _id: { $nin: answered }, parentId: null, isAdmin: { $ne: true } })
+      .sort({ createdAt: 1 })
+      .limit(100)
+      .lean<(Omit<PendingQuestionDTO, 'id' | 'createdAt'> & { _id: unknown; createdAt: Date })[]>();
+    return docs.map((d) => ({
+      id: String(d._id),
+      courseId: String(d.courseId),
+      courseSlug: d.courseSlug,
+      lessonId: String(d.lessonId),
+      userName: d.userName,
+      text: d.text,
+      createdAt: new Date(d.createdAt).toISOString(),
+    }));
+  } catch (err) {
+    console.error('[getPendingQuestions] Error:', err);
+    return null;
+  }
+}

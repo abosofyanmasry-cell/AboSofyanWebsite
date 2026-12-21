@@ -20,7 +20,7 @@ import { generateShades } from '@/lib/color-shades';
 import './globals.css';
 import './classic.css';
 import './occasions.css';
-import './theme-mujtahid.css'; // الثيم الحديث — هو الثيم الأساسي والوحيد للموقع
+import './theme-mujtahid.css'; // الثيم الحديث — الافتراضي، والمدير يقدر يبدّله بالقديم من "محتوى الموقع"
 
 // Arabic-first fonts — correctly shape Arabic ligatures/diacritics
 // (system-ui alone can misrender Arabic on some platforms/printers).
@@ -103,7 +103,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   })();
 
   return (
-    <html dir="rtl" lang="ar" data-design="mj" suppressHydrationWarning>
+    <html dir="rtl" lang="ar" data-design={content.theme?.design === 'classic' ? 'classic' : 'mj'} suppressHydrationWarning>
       <body
         className={`${cairo.variable} ${amiri.variable} min-h-screen bg-page-gradient font-body text-text-primary`}
         suppressHydrationWarning
@@ -114,7 +114,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             __html: `
               (function () {
                 try {
-                  if (localStorage.getItem('design') === 'classic') document.documentElement.setAttribute('data-design', 'classic');
                   var stored = localStorage.getItem('theme');
                   var isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
                   if (isDark) document.documentElement.classList.add('dark');

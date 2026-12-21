@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "video-1",
+    "title": "استراتيجيات التسويق للمؤسسين: كيف تبني علامتك التجارية؟",
+    "platform": "youtube",
+    "youtubeUrl": "https://www.youtube.com/watch?v=example1",
+    "thumbnail": "/images/placeholder/video-thumbnail.jpg",
+    "description": "حوار عميق حول أهمية التسويق للمؤسسين وكيف يمكن لصاحب الشركة أن يكون المسوق الأول لعلامته التجارية.",
+    "order": 1
+  },
+  {
+    "_id": "video-2",
+    "title": "سر النجاح في التسويق بالمحتوى: نصائح عملية للمبتدئين",
+    "platform": "youtube",
+    "youtubeUrl": "https://www.youtube.com/watch?v=example2",
+    "thumbnail": "/images/placeholder/video-thumbnail.jpg",
+    "description": "نصائح عملية وخطوات واضحة للبدء في التسويق بالمحتوى وبناء جمهور متفاعل.",
+    "order": 2
+  },
+  {
+    "_id": "video-3",
+    "title": "من 0 إلى 100 ألف متابع على لينكد إن: القصة الكاملة",
+    "platform": "tiktok",
+    "youtubeUrl": "https://www.youtube.com/watch?v=example3",
+    "thumbnail": "/images/placeholder/video-thumbnail.jpg",
+    "description": "شاركت رحلتي في بناء حضور مهني على لينكد إن والوصول إلى أكثر من 100 ألف متابع.",
+    "order": 3
+  },
+  {
+    "_id": "video-4",
+    "title": "مستقبل ريادة الأعمال في مصر: تحديات وفرص",
+    "platform": "youtube",
+    "youtubeUrl": "https://www.youtube.com/watch?v=example4",
+    "thumbnail": "/images/placeholder/video-thumbnail.jpg",
+    "description": "لقاء خاص عن واقع ريادة الأعمال في مصر والتحديات التي تواجه المؤسسين والفرص المتاحة في السوق.",
+    "order": 4
+  },
+  {
+    "_id": "video-5",
+    "title": "العلامة التجارية الشخصية: لماذا هي أهم استثمار لك؟",
+    "platform": "podcast",
+    "youtubeUrl": "https://www.youtube.com/watch?v=example5",
+    "thumbnail": "/images/placeholder/video-thumbnail.jpg",
+    "description": "نقاش موسع حول أهمية بناء العلامة التجارية الشخصية في العصر الرقمي وكيف تبدأ خطوتك الأولى.",
+    "order": 5
+  }
+]

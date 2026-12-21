@@ -1,0 +1,305 @@
+/* ============================================================
+   قاعة الألعاب — بالثيم الجديد (ستيكرز بإطار حبري + ظل صلب + غرز خياطة)
+   • بيستخدم متغيرات الثيم (--mj-*) فبيتبدّل تلقائيًا بين الفاتح والداكن.
+   • كل متغير له قيمة احتياطية، فلو الثيم القديم متفعّل الشكل يفضل سليم.
+   • غلاف اللعبة نفسه (الرسمة) فضل داكن عشان يبرز جوّا الإطار.
+   ============================================================ */
+
+.legend-stage {
+  --lg-line: var(--mj-line, #2e2744);
+  --lg-yellow: var(--mj-yellow, #eec968);
+  --lg-pink: var(--mj-pink, #d9839f);
+  --lg-lilac: var(--mj-lilac, #c9bfe6);
+  --lg-ink: var(--mj-ink, #2e2744);
+  --lg-stitch: var(--mj-stitch, #d9839f);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1.5rem 1rem 2rem;
+  border: 3px solid var(--lg-line);
+  border-radius: 36px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary, #fbf9f4);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--lg-lilac) 55%, transparent) 1.3px, transparent 1.3px),
+    radial-gradient(40rem 18rem at 100% 0%, color-mix(in srgb, var(--lg-yellow) 22%, transparent), transparent 70%),
+    radial-gradient(36rem 16rem at 0% 100%, color-mix(in srgb, var(--lg-pink) 16%, transparent), transparent 70%);
+  background-size: 22px 22px, auto, auto;
+  box-shadow: 0 8px 0 var(--lg-line);
+}
+@media (min-width: 768px) {
+  .legend-stage { padding: 2.25rem 2rem 2.5rem; }
+}
+/* خياطة داخلية حوالين الساحة */
+.legend-stage::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 2px dashed color-mix(in srgb, var(--lg-stitch) 50%, transparent);
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+/* ترويسة */
+.legend-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+.legend-crest {
+  display: grid;
+  place-items: center;
+  width: 3.9rem;
+  height: 3.9rem;
+  border: 3px solid var(--lg-line);
+  border-radius: 9999px;
+  font-size: 1.9rem;
+  background: var(--lg-yellow);
+  box-shadow: 0 5px 0 var(--lg-line);
+  transform: rotate(-6deg);
+}
+.legend-title {
+  position: relative;
+  font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+/* تحديد أصفر تحت العنوان زي ماركر */
+.legend-title::after {
+  content: '';
+  position: absolute;
+  inset-inline: -0.4rem;
+  bottom: 0.18em;
+  height: 0.42em;
+  z-index: -1;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--lg-yellow) 75%, transparent);
+  transform: rotate(-1deg);
+}
+.legend-sub {
+  max-width: 40rem;
+  font-size: 0.92rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+}
+.legend-divider {
+  width: min(22rem, 70%);
+  height: 0;
+  margin-top: 0.4rem;
+  border-top: 3px dashed var(--lg-stitch);
+  position: relative;
+}
+.legend-divider::after {
+  content: '✂';
+  position: absolute;
+  inset: 50% auto auto 12%;
+  transform: translate(-50%, -54%) rotate(180deg);
+  padding: 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--lg-line);
+  background: var(--color-bg-secondary, #fbf9f4);
+}
+
+/* شبكة البطاقات */
+.legend-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .legend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .legend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* بطاقة اللعبة = ستيكر */
+.legend-card {
+  --glow: #ffd36b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid var(--lg-line);
+  border-radius: 28px;
+  background: var(--color-bg-default, #f6f2ea);
+  box-shadow: 0 7px 0 var(--lg-line);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+  text-decoration: none;
+  color: inherit;
+}
+.legend-card:hover,
+.legend-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 13px 0 var(--lg-line);
+  outline: none;
+}
+.legend-card:focus-visible { outline: 3px solid var(--lg-pink); outline-offset: 4px; }
+
+.legend-cover {
+  height: 11.5rem;
+  border-bottom: 3px solid var(--lg-line);
+}
+@media (min-width: 768px) { .legend-cover { height: 13rem; } }
+/* غرزة بيضاء داخل الغلاف */
+.legend-cover::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  z-index: 5;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+/* ميدالية = زر ملابس */
+.legend-medal {
+  position: absolute;
+  z-index: 6;
+  inset-inline-start: 1.1rem;
+  top: 10rem;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid var(--lg-line);
+  border-radius: 9999px;
+  font-size: 1.6rem;
+  background: var(--lg-yellow);
+  box-shadow: 0 4px 0 var(--lg-line);
+}
+@media (min-width: 768px) { .legend-medal { top: 11.5rem; } }
+/* ثقبي الزرار */
+.legend-medal::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 2px dashed color-mix(in srgb, var(--lg-line) 45%, transparent);
+  pointer-events: none;
+}
+
+.legend-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 2.4rem 1.25rem 1.35rem;
+}
+.legend-name {
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+.legend-epithet {
+  align-self: flex-start;
+  padding: 0.15rem 0.7rem;
+  border: 2px solid var(--lg-line);
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--lg-ink);
+  background: var(--lg-lilac);
+  transform: rotate(-1.5deg);
+}
+.legend-desc {
+  font-size: 0.88rem;
+  line-height: 1.95;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.legend-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.legend-tag {
+  padding: 0.18rem 0.7rem;
+  border: 2px solid var(--lg-line);
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--lg-ink);
+  background: var(--lg-yellow);
+  box-shadow: 0 2px 0 var(--lg-line);
+}
+.legend-tag:nth-child(3n + 2) { background: var(--lg-pink); }
+.legend-tag:nth-child(3n) { background: var(--lg-lilac); }
+
+/* زرار كبسولة أصفر بظل صلب */
+.legend-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  border: 2.5px solid var(--lg-line);
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--lg-ink);
+  background: var(--lg-yellow);
+  box-shadow: 0 5px 0 var(--lg-line);
+  transition: transform 0.18s, box-shadow 0.18s, background-color 0.18s;
+  text-decoration: none;
+}
+.legend-card:hover .legend-btn,
+.legend-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--lg-line);
+}
+.legend-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--lg-line); }
+
+/* حركة خفيفة واحدة بس: أبو سفيان بيطفو على الغلاف */
+.legend-hero-float { animation: legend-float 4.5s ease-in-out infinite; }
+.legend-twinkle { animation: none; }
+
+/* بطاقة «مفيش ألعاب» */
+.legend-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--color-text-primary);
+  border: 2.5px dashed var(--lg-stitch);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--lg-lilac) 18%, transparent);
+}
+.legend-empty p:first-of-type { color: var(--color-text-primary); }
+.legend-empty p + p { color: var(--color-text-muted); }
+
+/* هيكل التحميل */
+.legend-skeleton {
+  height: 20rem;
+  border: 3px solid var(--lg-line);
+  border-radius: 28px;
+  background: var(--color-bg-default, #f6f2ea);
+  box-shadow: 0 7px 0 var(--lg-line);
+}
+
+/* لوحة التحكم (أسفل البطاقة) */
+.legend-admin-panel {
+  margin-top: 1rem;
+  border: 2px solid var(--lg-line);
+  border-radius: 20px;
+  padding: 1rem;
+  background: var(--color-bg-default, #f6f2ea);
+}
+
+@keyframes legend-float { 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .legend-hero-float { animation: none !important; }
+  .legend-card { transition: none; }
+}

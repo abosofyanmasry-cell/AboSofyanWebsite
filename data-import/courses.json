@@ -1,0 +1,413 @@
+[
+  {
+    "_id": "course-1",
+    "title": "كيف تبدأ براند ملابس باحتراف وتتفادى أخطاء البدايات",
+    "slug": "brand-mlabes",
+    "description": "دورة شاملة لبناء علامة تجارية قوية في مجال الملابس من الصفر. تغطي الدورة جميع الجوانب من اختيار القماش والتصنيع إلى التسويق والبيع، مع التركيز على بناء براند مميز يجذب العملاء ويحقق النجاح.",
+    "type": "course",
+    "price": 600,
+    "originalPrice": 600,
+    "thumbnail": "/images/courses/brand-mlabes/thumbnail.jpg",
+    "categories": ["marketing", "personal-branding"],
+    "instructor": {
+      "name": "أبو سفيان",
+      "title": "خبير التسويق وبناء العلامات التجارية",
+      "avatar": "/images/about/profile-half.jpg"
+    },
+    "curriculum": [
+      {
+        "_id": "sec-1-1",
+        "title": "قبل تسجيل الدخول في المشروع",
+        "order": 1,
+        "lessons": [
+          {
+            "_id": "lesson-1-1-1",
+            "title": "المقدمة",
+            "duration": "3:45",
+            "isPreview": true,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/ca8082f8-e7ab-499d-b23b-c33e300f12a7?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-1-2",
+            "title": "الكورس لمين؟",
+            "duration": "1:01",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/d985c85e-99dd-4269-8782-dbec75f4fe7d?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-1-3",
+            "title": "قبل المشروع",
+            "duration": "2:38",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/bbdb8d6a-d914-4cec-944c-fe06a7ecbd9c?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-1-4",
+            "title": "براند ولا فلوس؟",
+            "duration": "4:08",
+            "isPreview": false,
+            "order": 4,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/54b2908f-1f01-4f7e-b905-8fb2f5baf0e4?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-2",
+        "title": "القماش",
+        "order": 2,
+        "lessons": [
+          {
+            "_id": "lesson-1-2-1",
+            "title": "اختر القماش",
+            "duration": "3:08",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/6873eea2-e122-49d8-9ea4-487e52a2f5c5?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-2-2",
+            "title": "استخدامات القماش",
+            "duration": "4:02",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/eaa115de-0f41-4697-b5a2-41752c7638f1?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-2-3",
+            "title": "اماكن بيع القماش",
+            "duration": "5:41",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/886793cd-0153-4fe6-b7ff-69d6c5530d59?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-3",
+        "title": "اختر التخصص",
+        "order": 3,
+        "lessons": [
+          {
+            "_id": "lesson-1-3-1",
+            "title": "اختر التخصص",
+            "duration": "0:44",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/7140819a-ab3b-4ce9-95c3-af170eb33e80?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-3-2",
+            "title": "ايجابيات و سلبيات",
+            "duration": "7:14",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/7ace9098-b029-4294-95df-0299b16f84f0?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-4",
+        "title": "الطباعة والتطريز",
+        "order": 4,
+        "lessons": [
+          {
+            "_id": "lesson-1-4-1",
+            "title": "أنواع الطباعة",
+            "duration": "3:57",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/b11fdd80-a239-46cc-9e0c-c970739789a0?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-4-2",
+            "title": "التطريز",
+            "duration": "0:58",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/4d738cf0-9d08-4388-b0a0-ad7b328f51e9?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-4-3",
+            "title": "طباعة ولا تطريز",
+            "duration": "1:02",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/e24a020a-bb6e-4d9f-8ffd-54f59e7340fc?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-5",
+        "title": "التصنيع",
+        "order": 5,
+        "lessons": [
+          {
+            "_id": "lesson-1-5-1",
+            "title": "ازاي تجيب الصور",
+            "duration": "4:07",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/72531b54-4447-4508-b637-d12fa412c407?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-5-2",
+            "title": "ازاي تختار المصنع",
+            "duration": "6:03",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/0c6c391e-2b8c-4a03-a872-58314306b51a?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-5-3",
+            "title": "العينة",
+            "duration": "5:15",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/0206eec0-e853-4779-87f7-944f68a3d0fd?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-6",
+        "title": "التصوير",
+        "order": 6,
+        "lessons": [
+          {
+            "_id": "lesson-1-6-1",
+            "title": "التصوير",
+            "duration": "1:40",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/dfb8b48a-685e-446d-8615-4384e6ce507a?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-6-2",
+            "title": "الذكاء الاصطناعي",
+            "duration": "3:49",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/3405ac1d-86d3-459e-9ef8-0e61c4475c4d?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-7",
+        "title": "التسعير",
+        "order": 7,
+        "lessons": [
+          {
+            "_id": "lesson-1-7-1",
+            "title": "التسعير",
+            "duration": "7:51",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/9d6ea1bb-3dc8-487b-81df-05be78cf9409?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-8",
+        "title": "المواسم",
+        "order": 8,
+        "lessons": [
+          {
+            "_id": "lesson-1-8-1",
+            "title": "المواسم (1)",
+            "duration": "6:42",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/b57e041e-2033-440b-a327-0a8c8287fb60?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-8-2",
+            "title": "المواسم (2)",
+            "duration": "3:09",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/c6e1b733-bdd3-4b88-9a1e-118d940a564a?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-9",
+        "title": "الشحن",
+        "order": 9,
+        "lessons": [
+          {
+            "_id": "lesson-1-9-1",
+            "title": "الشحن",
+            "duration": "11:18",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/7616a0ee-e2bb-4292-9d3d-8a16569f51ef?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-10",
+        "title": "البيع",
+        "order": 10,
+        "lessons": [
+          {
+            "_id": "lesson-1-10-1",
+            "title": "هتبيع لمين",
+            "duration": "3:20",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/9ddbb726-840d-4313-b304-d197f57d0e73?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-10-2",
+            "title": "البيع اونلاين",
+            "duration": "2:17",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/5038ce2a-b85f-4b99-865c-cfaaabefe435?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-10-3",
+            "title": "خدمة ما بعد البيع",
+            "duration": "2:09",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/408a2c78-d380-4a0a-96c5-bf53a81c66bd?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-11",
+        "title": "البراند",
+        "order": 11,
+        "lessons": [
+          {
+            "_id": "lesson-1-11-1",
+            "title": "ازاي تعمل براند",
+            "duration": "2:05",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/e6e4cbc7-eb48-473a-aa83-5e4448483f7a?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-11-2",
+            "title": "ركز على العاطفة",
+            "duration": "1:07",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/8d2436e4-9bdd-4730-88ba-f1c53104de3c?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-11-3",
+            "title": "حدد قيم البراند",
+            "duration": "0:46",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/770382b2-6ad4-488b-8bff-161008082243?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-11-4",
+            "title": "اركب الترند",
+            "duration": "1:02",
+            "isPreview": false,
+            "order": 4,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/9b117f33-182f-448f-bbe2-294ea94cfb1a?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-12",
+        "title": "التسويق",
+        "order": 12,
+        "lessons": [
+          {
+            "_id": "lesson-1-12-1",
+            "title": "التسويق",
+            "duration": "2:27",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/d6b11102-c865-46f5-829c-54d40a3dd4f4?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-12-2",
+            "title": "الميزة التنافسية",
+            "duration": "1:18",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/794d23c0-58d5-4a01-8854-6388d72cb654?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-12-3",
+            "title": "الشريحة المستهدفة",
+            "duration": "1:57",
+            "isPreview": false,
+            "order": 3,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/2580eac8-6fad-4ae2-9985-75fb4c48b024?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-12-4",
+            "title": "البلوجرز والانفلونسرز",
+            "duration": "4:08",
+            "isPreview": false,
+            "order": 4,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/1dd780dc-a3ad-42e5-9cfa-47b7d9bf9585?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-12-5",
+            "title": "الاعلان على السوشيال ميديا",
+            "duration": "2:41",
+            "isPreview": false,
+            "order": 5,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/6f22c995-5998-456b-8cf8-3af5e51834f0?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      },
+      {
+        "_id": "sec-1-13",
+        "title": "النهاية",
+        "order": 13,
+        "lessons": [
+          {
+            "_id": "lesson-1-13-1",
+            "title": "انا معاك",
+            "duration": "0:38",
+            "isPreview": false,
+            "order": 1,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/5305437a-99fc-44d6-ab90-b5e95886c5a5?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          },
+          {
+            "_id": "lesson-1-13-2",
+            "title": "نصائح مهمة جدا",
+            "duration": "2:50",
+            "isPreview": false,
+            "order": 2,
+            "videoUrl": "https://iframe.mediadelivery.net/embed/541043/156da189-27bd-4368-b04f-4b3ba8496975?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+          }
+        ]
+      }
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "studentCount": 0,
+    "duration": "1h 57m",
+    "badge": "new",
+    "learnings": [
+      "اختيار القماش المناسب لمشروعك",
+      "فهم أنواع الطباعة والتطريز",
+      "التصنيع واختيار المصنع المناسب",
+      "التسعير الذكي واستراتيجيات المواسم",
+      "بناء علامة تجارية قوية ومميزة",
+      "استراتيجيات التسويق والبيع الفعال"
+    ],
+    "prerequisites": ["لا توجد متطلبات مسبقة"],
+    "targetAudience": [
+      "رواد الأعمال في مجال الملابس",
+      "أصحاب المشاريع الصغيرة",
+      "كل من يريد بناء براند ملابس ناجح"
+    ],
+    "showReviews": false,
+    "createdAt": "2025-11-16T00:00:00Z",
+    "updatedAt": "2025-11-16T00:00:00Z"
+  }
+]

@@ -1,0 +1,521 @@
+/* =====================================================================
+   tracks.css — بطاقة المسار + صفحة تفاصيل المسار
+   نفس لغة catalog.css (إطارات سميكة، ظل صلب، حواف مخيّطة) وكل الألوان من متغيرات
+   الثيم فتعمل في الوضعين الفاتح والداكن. الفكرة البصرية: «طريق» تصل نقاطه الدورات.
+   ===================================================================== */
+
+/* ───────────── شبكة المسارات ───────────── */
+.trk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+  /* مساحة لظل البطاقة وحركة الـ hover حتى لا يتقص */
+  padding: 0.25rem 0.25rem 1rem;
+}
+.trk-grid > * {
+  min-width: 0;
+}
+
+/* ───────────── البطاقة ───────────── */
+.trk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid var(--mj-line, var(--glass-white-10));
+  border-radius: 24px;
+  background: var(--color-bg-secondary);
+  box-shadow: 0 6px 0 var(--mj-line, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.trk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 var(--mj-line, transparent);
+}
+.trk-card:focus-within {
+  outline: 3px solid var(--color-accent-solid);
+  outline-offset: 3px;
+}
+.trk-card.is-preview {
+  pointer-events: none;
+  transform: none;
+}
+
+/* الغلاف: خلفية ضبابية من الصورة نفسها تملأ أي فراغ */
+.trk-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  isolation: isolate;
+  border-bottom: 3px solid var(--mj-line, var(--glass-white-10));
+  background: var(--mj-lilac, var(--accent-soft, rgba(127, 127, 127, 0.12)));
+}
+.trk-cover::before {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background-image: var(--trk-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px) saturate(1.2);
+  opacity: 0.85;
+}
+.trk-cover img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+}
+.trk-card:hover .trk-cover img {
+  transform: scale(1.04);
+}
+.trk-cover-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mj-ink, var(--color-accent-text));
+  opacity: 0.5;
+}
+.trk-ribbon,
+.trk-level {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--mj-line, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--mj-ink, #1a1a1a);
+  box-shadow: 0 2px 0 var(--mj-line, transparent);
+  pointer-events: none;
+}
+.trk-ribbon {
+  top: 0.7rem;
+  left: 0.7rem;
+  background: var(--mj-yellow, var(--gold));
+  transform: rotate(3deg);
+}
+.trk-level {
+  right: 0.7rem;
+  bottom: 0.7rem;
+  max-width: calc(100% - 1.4rem);
+  background: var(--mj-lilac, var(--color-bg-secondary));
+}
+.trk-level svg {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+/* الجسم */
+.trk-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem 1.15rem 1.15rem;
+}
+.trk-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1.2rem;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--color-accent-text);
+}
+.trk-title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* الرابط يغطي البطاقة كلها */
+.trk-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.trk-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.95rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.trk-stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.trk-stats svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--color-accent-text);
+}
+.trk-desc {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+/* «خريطة» الدورات: نقاط مرقّمة يصل بينها خط متقطّع */
+.trk-route {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trk-route::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  inset-inline-start: 0.7rem;
+  border-inline-start: 2px dashed var(--mj-stitch, var(--glass-white-15));
+}
+.trk-route li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+.trk-route li i {
+  z-index: 1;
+  display: grid;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 2px solid var(--mj-line, var(--glass-white-15));
+  border-radius: 50%;
+  background: var(--mj-yellow, var(--gold));
+  color: var(--mj-ink, #1a1a1a);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+}
+.trk-route li span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trk-route .is-more {
+  color: var(--color-text-muted);
+}
+.trk-route .is-more i {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-muted);
+}
+
+/* التذييل */
+.trk-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 2px dashed var(--mj-stitch, var(--glass-white-15));
+}
+.trk-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.trk-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.trk-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.trk-saving {
+  display: inline-block;
+  padding: 0.12rem 0.65rem;
+  border: 2px solid var(--mj-line, transparent);
+  border-radius: 999px;
+  background: var(--mj-yellow, var(--gold));
+  color: var(--mj-ink, #1a1a1a);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.trk-timer {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-error, #ef4444);
+}
+.trk-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--mj-line, var(--color-accent-solid));
+  border-radius: 999px;
+  background: var(--color-accent-solid);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--mj-line, transparent);
+  transition: background 0.15s ease;
+}
+.trk-card:hover .trk-go {
+  background: var(--color-accent-solid-hover);
+}
+
+/* البطاقة العريضة (المسار المميّز الأول) */
+@media (min-width: 860px) {
+  .trk-grid > .trk-card.is-wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .is-wide .trk-cover {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+    min-height: 21rem;
+    border-bottom: 0;
+    border-inline-end: 3px solid var(--mj-line, var(--glass-white-10));
+  }
+  .is-wide .trk-body {
+    justify-content: center;
+    gap: 0.95rem;
+    padding: 1.6rem 1.9rem;
+  }
+  .is-wide .trk-title {
+    font-size: 1.7rem;
+  }
+  .is-wide .trk-desc {
+    -webkit-line-clamp: 4;
+    font-size: 0.98rem;
+  }
+  .is-wide .trk-foot {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ───────────── صفحة تفاصيل المسار ───────────── */
+.trk-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.trk-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+.trk-hero-text .cat-h1,
+.trk-hero-text .cat-lead {
+  margin: 0;
+}
+.trk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--mj-line, var(--glass-white-15));
+  border-radius: 999px;
+  background: var(--color-bg-secondary);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+.trk-chip svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--color-accent-text);
+}
+
+/* بطاقة السعر الجانبية */
+.trk-aside {
+  position: sticky;
+  top: 6rem;
+  overflow: hidden;
+  border: 3px solid var(--mj-line, var(--glass-white-10));
+  border-radius: 28px;
+  background: var(--color-bg-secondary);
+  box-shadow: 0 6px 0 var(--mj-line, transparent);
+}
+.trk-aside .trk-cover {
+  aspect-ratio: 16 / 10;
+}
+.trk-aside-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.25rem 1.3rem;
+}
+.trk-aside-body .cat-btn {
+  width: 100%;
+}
+.trk-aside-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+/* شريط «خريطة المسار» */
+.trk-roadmap {
+  margin: 2rem 0 1.5rem;
+  padding: 1.1rem 1.25rem 0.75rem;
+  border: 3px solid var(--mj-line, var(--glass-white-10));
+  border-radius: 24px;
+  background: var(--color-bg-secondary);
+}
+.trk-roadmap h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.trk-roadmap ol {
+  display: flex;
+  margin: 0;
+  padding: 0.25rem 0 0.6rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+}
+.trk-roadmap li {
+  position: relative;
+  flex: 0 0 auto;
+  width: 10.5rem;
+  padding-inline-end: 1rem;
+  scroll-snap-align: start;
+}
+/* خط متقطّع يصل النقطة بالتي بعدها */
+.trk-roadmap li::after {
+  content: '';
+  position: absolute;
+  top: 0.95rem;
+  inset-inline-start: 2.2rem;
+  inset-inline-end: 0.3rem;
+  border-top: 2px dashed var(--mj-stitch, var(--glass-white-15));
+}
+.trk-roadmap li:last-child {
+  width: auto;
+  min-width: 7rem;
+}
+.trk-roadmap li:last-child::after {
+  display: none;
+}
+.trk-roadmap .trk-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 2px solid var(--mj-line, var(--glass-white-15));
+  border-radius: 50%;
+  background: var(--mj-yellow, var(--gold));
+  color: var(--mj-ink, #1a1a1a);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.trk-roadmap .is-end .trk-dot {
+  background: var(--mj-pink, var(--color-orange-500));
+}
+.trk-roadmap .trk-dot svg {
+  width: 1rem;
+  height: 1rem;
+}
+.trk-roadmap a,
+.trk-roadmap .trk-stop-label {
+  display: -webkit-box;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+.trk-roadmap a:hover {
+  color: var(--color-accent-text);
+  text-decoration: underline;
+}
+
+.trk-step-anchor {
+  scroll-margin-top: 6rem;
+}
+
+/* ───────────── الاستجابة ───────────── */
+@media (max-width: 900px) {
+  .trk-hero {
+    grid-template-columns: 1fr;
+  }
+  .trk-aside {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trk-card,
+  .trk-cover img,
+  .trk-go {
+    transition: none;
+  }
+  .trk-card:hover {
+    transform: none;
+  }
+  .trk-card:hover .trk-cover img {
+    transform: none;
+  }
+}
+
+/* ───────────── الوضع الداكن ───────────── */
+html.dark .trk-saving,
+html.dark .trk-ribbon {
+  color: var(--mj-ink, #1a1a1a);
+}

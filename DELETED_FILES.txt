@@ -1,0 +1,7 @@
+احذف هذه الملفات من مشروعك (نظام السلة):
+src/app/cart/page.tsx
+src/components/features/CartItemRow.tsx
+src/components/features/CartPageClient.tsx
+src/components/features/OrderSummary.tsx
+src/hooks/useCart.ts
+src/store/cart.ts

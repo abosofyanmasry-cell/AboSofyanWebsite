@@ -1,0 +1,210 @@
+/* ============================================================
+   occasions.css — طبقة المناسبات (رمضان / عيد الفطر / عيد الأضحى)
+   تُفعَّل فقط عند وجود data-occasion على <html> (يضبطه OccasionProvider).
+   لا تغيّر ألوان الثيم الأساسية؛ تضيف لمسات ذهبية خفيفة فوقه.
+   ============================================================ */
+
+html[data-occasion] {
+  --occ-gold: #c99a2e;
+  --occ-gold-line: rgba(201, 154, 46, 0.42);
+  --occ-gold-soft: rgba(201, 154, 46, 0.12);
+  --occ-2: #7c6ae6;
+}
+html.dark[data-occasion] {
+  --occ-gold: #f2c75c;
+  --occ-gold-line: rgba(242, 199, 92, 0.38);
+  --occ-gold-soft: rgba(242, 199, 92, 0.1);
+}
+html[data-occasion='ramadan'] { --occ-2: #7c6ae6; }
+html[data-occasion='eid-fitr'] { --occ-2: #ec5b93; }
+html[data-occasion='eid-adha'] { --occ-2: #22a06b; }
+
+/* ── نقش إسلامي شفاف جدًا فوق خلفية الصفحة ── */
+html[data-occasion] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23C99A2E' stroke-opacity='.24' stroke-width='1'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* ── الهيدر: خط ذهبي ولمعة خفيفة أسفله ── */
+html[data-occasion] [data-site-header] {
+  box-shadow:
+    0 1px 0 var(--occ-gold-line),
+    0 8px 22px -14px var(--occ-gold);
+}
+
+/* ── بطاقات المحتوى: حدّ ذهبي هادئ + خط علوي قصير يتمدّد عند الهوفر ── */
+html[data-occasion] .surface-card {
+  border-color: var(--occ-gold-line);
+}
+html[data-occasion] .surface-card::before {
+  background: linear-gradient(90deg, var(--occ-gold), var(--occ-2), var(--occ-gold));
+  transform: scaleX(0.16);
+}
+html[data-occasion] .surface-card:hover::before {
+  transform: scaleX(1);
+}
+html[data-occasion] .kicker {
+  border-color: var(--occ-gold-line);
+}
+
+/* ── الفوتر: الخط العلوي بألوان المناسبة ── */
+html[data-occasion] .footer-root::before {
+  background: linear-gradient(90deg, var(--occ-gold), var(--occ-2), var(--occ-gold));
+  background-size: 200% 100%;
+}
+
+/* ── عبارة التهنئة ── */
+.occ-greeting {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  padding: 0.55rem 1.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-amiri), serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--occ-gold);
+  background: linear-gradient(90deg, var(--occ-gold-soft), transparent 140%);
+  border: 1.5px solid var(--occ-gold-line);
+  box-shadow: 0 0 28px -6px var(--occ-gold-soft), inset 0 0 18px var(--occ-gold-soft);
+  text-shadow: 0 0 16px var(--occ-gold-soft);
+}
+.occ-greeting::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shine 4.5s ease-in-out infinite;
+}
+@media (min-width: 768px) {
+  .occ-greeting { font-size: 1.6rem; padding: 0.65rem 2rem; }
+}
+.occ-ornament { margin-inline: 0.25rem; }
+
+/* ── الحركة ── */
+@keyframes occ-swing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes occ-sway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@keyframes occ-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
+}
+@keyframes occ-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+.occ-swing { transform-origin: top center; animation: occ-swing 4.2s ease-in-out infinite; filter: drop-shadow(0 0 6px var(--occ-gold-soft)); }
+.occ-sway { animation: occ-sway 5s ease-in-out infinite; }
+.occ-twinkle { animation: occ-twinkle 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.occ-float { animation: occ-float 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .occ-swing, .occ-sway, .occ-twinkle, .occ-float { animation: none; }
+}
+
+/* ============================================================
+   تضخيم الثيم (مستوى «مبالغ فيه»)
+   ============================================================ */
+
+/* توهّجات ملوّنة على أطراف الصفحة */
+html[data-occasion] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 50% -80px, var(--occ-gold-soft), transparent 70%),
+    radial-gradient(560px 560px at 0% 100%, color-mix(in srgb, var(--occ-2) 20%, transparent), transparent 70%),
+    radial-gradient(560px 560px at 100% 100%, color-mix(in srgb, var(--occ-gold) 16%, transparent), transparent 70%);
+}
+
+/* العناوين والكلمات المتدرجة بألوان المناسبة */
+html[data-occasion] .text-gradient-accent {
+  background-image: linear-gradient(90deg, var(--occ-gold), var(--occ-2), var(--occ-gold));
+  background-size: 200% 100%;
+  animation: gradient-x 6s linear infinite;
+}
+html[data-occasion] h1,
+html[data-occasion] h2 {
+  text-shadow: 0 0 26px var(--occ-gold-soft);
+}
+
+/* الهيدر: شريط متحرك بألوان المناسبة */
+html[data-occasion] [data-site-header]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--occ-gold), var(--occ-2), var(--occ-gold), transparent);
+  background-size: 200% 100%;
+  animation: gradient-x 5s linear infinite;
+}
+html[data-occasion] [data-site-header] {
+  box-shadow: 0 10px 34px -12px var(--occ-gold);
+}
+
+/* البطاقات: توهّج ذهبي أوضح */
+html[data-occasion] .surface-card {
+  border-color: var(--occ-gold-line);
+  box-shadow: 0 0 0 1px var(--occ-gold-soft), 0 14px 38px -18px var(--occ-gold);
+}
+html[data-occasion] .surface-card:hover {
+  border-color: var(--occ-gold);
+  box-shadow: 0 0 0 1px var(--occ-gold-line), 0 22px 50px -16px var(--occ-gold);
+}
+html[data-occasion] .kicker {
+  border-color: var(--occ-gold);
+  box-shadow: 0 0 18px -4px var(--occ-gold-soft);
+}
+html[data-occasion] .btn-shine {
+  box-shadow: 0 0 0 1px var(--occ-gold-line), 0 10px 30px -8px var(--occ-gold);
+}
+
+/* عبارة التهنئة في سماء الفوتر */
+.occ-footer-greet {
+  font-family: var(--font-amiri), serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--occ-gold);
+  text-shadow: 0 0 18px var(--occ-gold), 0 0 4px rgba(0, 0, 0, 0.25);
+}
+@media (min-width: 768px) {
+  .occ-footer-greet { font-size: 2.25rem; }
+}
+
+/* جسيمات متساقطة على كامل الصفحة */
+@keyframes occ-fall {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.95; }
+  50% { transform: translate3d(28px, 50vh, 0) rotate(180deg); }
+  92% { opacity: 0.95; }
+  100% { transform: translate3d(-18px, 112vh, 0) rotate(360deg); opacity: 0; }
+}
+.occ-fall {
+  will-change: transform;
+  animation: occ-fall linear infinite;
+  filter: drop-shadow(0 0 5px var(--occ-gold-soft));
+}
+@media (prefers-reduced-motion: reduce) {
+  .occ-ambient { display: none; }
+  html[data-occasion] .text-gradient-accent,
+  html[data-occasion] [data-site-header]::after,
+  .occ-greeting::after { animation: none; }
+}

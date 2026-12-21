@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "cat-1",
+    "name": "العلامات التجارية الشخصية",
+    "slug": "personal-branding",
+    "icon": "user"
+  },
+  {
+    "_id": "cat-2",
+    "name": "السرد القصصي",
+    "slug": "storytelling",
+    "icon": "book-open"
+  },
+  {
+    "_id": "cat-3",
+    "name": "الإدارة",
+    "slug": "management",
+    "icon": "briefcase"
+  },
+  {
+    "_id": "cat-4",
+    "name": "التسويق",
+    "slug": "marketing",
+    "icon": "trending-up"
+  },
+  {
+    "_id": "cat-5",
+    "name": "المحتوى",
+    "slug": "content",
+    "icon": "edit"
+  },
+  {
+    "_id": "cat-6",
+    "name": "التطوير",
+    "slug": "development",
+    "icon": "code"
+  }
+]

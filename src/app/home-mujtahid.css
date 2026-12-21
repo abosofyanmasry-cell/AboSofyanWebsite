@@ -1,0 +1,463 @@
+/* =====================================================================
+   ثيم الصفحة الرئيسية — مستوحى من موقع "مجتهد وأميرة"
+   (بنفسجي #5a32c8 + ستيكرز بإطار سميك وظل صلب + أشكال عائمة)
+   • مقصور على الصفحة الرئيسية فقط عبر الكلاس .mj-home
+   • يعمل في الوضعين: الفاتح (افتراضي) والداكن (:root.dark)
+   • لإلغائه: احذف سطر import لهذا الملف + الكلاسات من page.tsx
+   ===================================================================== */
+
+/* ───────────── 1) المتغيرات — الوضع الفاتح ───────────── */
+.mj-home {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+
+  /* بنفسجي (يحل محل البرتقالي) */
+  --color-orange-50: #f5f0ff;
+  --color-orange-100: #eadfff;
+  --color-orange-200: #d6c2ff;
+  --color-orange-300: #bb98ff;
+  --color-orange-400: #9a6cf5;
+  --color-orange-500: #7a4ae8;
+  --color-orange-600: #5a32c8;
+  --color-orange-700: #4627a3;
+  --color-orange-800: #361d7d;
+  --color-orange-900: #261358;
+  /* وردي (يحل محل النيفي الثانوي) */
+  --color-navy-50: #ffe8f2;
+  --color-navy-100: #ffd1e6;
+  --color-navy-200: #ffa8cf;
+  --color-navy-300: #ff85bd;
+  --color-navy-400: #ff6fae;
+  --color-navy-500: #f2478f;
+  --color-navy-600: #d42a73;
+  --color-navy-700: #a61e5b;
+  --color-navy-800: #7a1a4a;
+  --color-navy-900: #2a1466;
+
+  --color-bg-default: #fbf7ff;
+  --color-bg-end: #f1e9ff;
+  --color-bg-secondary: #ffffff;
+  --color-surface-glass: #ffffff;
+  --color-text-primary: #25114f;
+  --color-text-secondary: #4c3f7a;
+  --color-text-muted: #6b5f95;
+  --color-text-disabled: #a79fc7;
+
+  --glass-white-4: rgba(42, 20, 102, 0.05);
+  --glass-white-6: rgba(42, 20, 102, 0.07);
+  --glass-white-8: rgba(42, 20, 102, 0.09);
+  --glass-white-10: rgba(42, 20, 102, 0.12);
+  --glass-white-15: rgba(42, 20, 102, 0.18);
+  --glass-white-20: rgba(42, 20, 102, 0.26);
+  --glass-white-60: rgba(42, 20, 102, 0.6);
+
+  /* ألوان الستيكرز */
+  --mj-yellow: #ffc933;
+  --mj-pink: #ff6fae;
+  --mj-mint: #36d1b0;
+  --mj-sky: #5cc8ff;
+  --mj-line: #2a1466; /* إطار البطاقات */
+  --mj-edge-b: #2a1466; /* إطار الأزرار/الوسوم */
+  --mj-edge-s: #2a1466; /* ظل الأزرار/الوسوم */
+  --mj-ink: #2a1466; /* نص فوق الأصفر */
+  --mj-band: #ece2ff;
+  --mj-grad: linear-gradient(110deg, #5a32c8 0%, #d42a73 45%, #5a32c8 100%);
+
+  --accent-soft: color-mix(in srgb, var(--color-orange-500) 12%, transparent);
+  --accent-soft-2: color-mix(in srgb, var(--color-orange-500) 20%, transparent);
+  --accent-line: color-mix(in srgb, var(--color-orange-500) 42%, transparent);
+  --shadow-accent: 0 14px 34px -10px color-mix(in srgb, var(--color-orange-500) 50%, transparent);
+  --shadow-card-lg: 0 18px 44px -14px rgba(42, 20, 102, 0.28);
+  --color-accent-text: var(--color-orange-700);
+  --color-accent-solid: var(--color-orange-600);
+  --color-accent-solid-hover: var(--color-orange-700);
+  --gold: #ffc933;
+  --gold-soft: color-mix(in srgb, #ffc933 26%, transparent);
+
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(rgba(90, 50, 200, 0.1) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+    radial-gradient(circle at 10% 6%, rgba(255, 111, 174, 0.18), transparent 36%),
+    radial-gradient(circle at 94% 20%, rgba(255, 201, 51, 0.2), transparent 32%),
+    radial-gradient(circle at 78% 80%, rgba(122, 74, 232, 0.14), transparent 40%),
+    var(--color-bg-default);
+}
+
+/* ───────────── 2) الوضع الداكن (محسَّن): بنفسجي ليلي بدل الرمادي الباهت ───────────── */
+:root.dark .mj-home {
+  /* مقياس أفتح للنصوص: 600/700 تُستخدم كنص في المكوّنات فتحتاج وضوحًا على الداكن */
+  --color-orange-50: #261358;
+  --color-orange-100: #34207a;
+  --color-orange-200: #4a2fa8;
+  --color-orange-300: #c3a8ff;
+  --color-orange-400: #ad8cfd;
+  --color-orange-500: #7a4ae8;
+  --color-orange-600: #a584fb;
+  --color-orange-700: #b99dff;
+  --color-orange-800: #cdb8ff;
+  --color-orange-900: #e4d8ff;
+
+  --color-bg-default: #0d0724;
+  --color-bg-end: #140c36;
+  --color-bg-secondary: #1b1248;
+  --color-surface-glass: #1b1248;
+  --color-text-primary: #f7f2ff;
+  --color-text-secondary: #d9cff7;
+  --color-text-muted: #ab9bd9;
+  --color-text-disabled: #7a6bb0;
+
+  --glass-white-4: rgba(214, 200, 255, 0.05);
+  --glass-white-6: rgba(214, 200, 255, 0.07);
+  --glass-white-8: rgba(214, 200, 255, 0.09);
+  --glass-white-10: rgba(214, 200, 255, 0.13);
+  --glass-white-15: rgba(214, 200, 255, 0.19);
+  --glass-white-20: rgba(214, 200, 255, 0.26);
+  --glass-white-60: rgba(214, 200, 255, 0.65);
+
+  --mj-line: #4b389f; /* إطار بنفسجي هادئ بدل الأسود */
+  --mj-edge-b: rgba(0, 0, 0, 0.55);
+  --mj-edge-s: #b8870a;
+  --mj-band: #150d3b;
+  --mj-grad: linear-gradient(110deg, #c3a8ff 0%, #ff85bd 40%, #ffd166 75%, #c3a8ff 100%);
+
+  --accent-soft: color-mix(in srgb, var(--color-orange-400) 16%, transparent);
+  --accent-soft-2: color-mix(in srgb, var(--color-orange-400) 26%, transparent);
+  --accent-line: color-mix(in srgb, var(--color-orange-400) 50%, transparent);
+  --shadow-accent: 0 14px 34px -10px rgba(122, 74, 232, 0.6);
+  --shadow-card-lg: 0 22px 50px -16px rgba(0, 0, 0, 0.7);
+  --color-accent-text: #c3a8ff;
+  --color-accent-solid: #7a4ae8;
+  --color-accent-solid-hover: #6a3bd6;
+
+  background:
+    radial-gradient(rgba(214, 200, 255, 0.08) 1.2px, transparent 1.2px) 0 0 / 30px 30px,
+    radial-gradient(circle at 12% 6%, rgba(255, 111, 174, 0.16), transparent 38%),
+    radial-gradient(circle at 92% 18%, rgba(122, 74, 232, 0.28), transparent 42%),
+    radial-gradient(circle at 70% 85%, rgba(255, 201, 51, 0.08), transparent 38%),
+    var(--color-bg-default);
+}
+
+/* ───────────── 3) نصوص وعناوين ───────────── */
+.mj-home .text-gradient-accent {
+  background-image: var(--mj-grad);
+  background-size: 220% auto;
+}
+.mj-home h1,
+.mj-home h2 {
+  letter-spacing: -0.01em;
+}
+.mj-home .bg-dots {
+  background-image: radial-gradient(rgba(90, 50, 200, 0.22) 1.2px, transparent 1.2px);
+}
+:root.dark .mj-home .bg-dots {
+  background-image: radial-gradient(rgba(214, 200, 255, 0.12) 1.2px, transparent 1.2px);
+}
+
+/* الوسم الصغير = ستيكر أصفر مائل */
+.mj-home .kicker {
+  color: var(--mj-ink);
+  font-weight: 800;
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+  transform: rotate(-2deg);
+}
+.mj-home .kicker::after {
+  display: none;
+}
+
+/* ───────────── 4) الأزرار: كبسولة سميكة بظل صلب ───────────── */
+.mj-home button[data-variant] {
+  border-radius: 9999px;
+  font-weight: 800;
+  border: 2.5px solid var(--mj-edge-b);
+}
+.mj-home button[data-variant='primary'] {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  color: var(--mj-ink);
+  box-shadow: 0 5px 0 var(--mj-edge-s);
+}
+.mj-home button[data-variant='primary']:hover:not(:disabled) {
+  background-color: #ffd65c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--mj-edge-s);
+}
+.mj-home button[data-variant='primary']:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--mj-edge-s);
+}
+.mj-home button[data-variant='primary']:disabled {
+  background-color: var(--glass-white-8);
+  color: var(--color-text-disabled);
+  border-color: var(--glass-white-15);
+  box-shadow: none;
+}
+.mj-home button[data-variant='outline'] {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-accent-text);
+  border-color: var(--mj-line);
+  box-shadow: 0 5px 0 var(--mj-line);
+}
+.mj-home button[data-variant='outline']:hover:not(:disabled) {
+  background-color: var(--color-accent-solid);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--mj-line);
+}
+.mj-home button[data-variant='outline']:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--mj-line);
+}
+.mj-home button[data-variant='secondary'],
+.mj-home button[data-variant='ghost'] {
+  border-width: 2px;
+}
+
+/* ───────────── 5) البطاقات = ستيكرز ───────────── */
+.mj-home .surface-card {
+  background: var(--color-bg-secondary);
+  border: 2.5px solid var(--mj-line);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--mj-line);
+}
+.mj-home .surface-card::before {
+  height: 8px;
+  border-radius: 25px 25px 0 0;
+  background: linear-gradient(90deg, var(--mj-yellow), var(--mj-pink), var(--color-orange-500));
+}
+.mj-home .surface-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  border-color: var(--mj-line);
+  box-shadow: 0 12px 0 var(--mj-line);
+}
+.mj-home [class*='aspect-[16/10]'] {
+  border-bottom: 2.5px solid var(--mj-line);
+}
+
+/* الأيقونات داخل مربعات ملوّنة */
+.mj-home .icon-tile {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+.mj-home .group:hover .icon-tile {
+  color: var(--mj-ink);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+  transform: rotate(-8deg) scale(1.08);
+}
+.mj-home #after-hero .grid > *:nth-child(2) .icon-tile,
+.mj-home #after-hero .grid > *:nth-child(2) .group:hover .icon-tile {
+  background: var(--mj-pink);
+}
+.mj-home #after-hero .grid > *:nth-child(3) .icon-tile,
+.mj-home #after-hero .grid > *:nth-child(3) .group:hover .icon-tile {
+  background: var(--mj-mint);
+}
+.mj-home #after-hero .grid > *:nth-child(1) .icon-tile,
+.mj-home #after-hero .grid > *:nth-child(1) .group:hover .icon-tile {
+  background: var(--mj-yellow);
+}
+
+/* ───────────── 6) الهيرو ───────────── */
+.mj-hero {
+  position: relative;
+}
+.mj-hero .animate-spin-slow {
+  display: none;
+}
+.mj-hero .rotate-3 {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  opacity: 1;
+  border: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+.mj-hero [class*='border-white/40'] {
+  border: 4px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: 0 10px 0 var(--mj-line);
+}
+.mj-hero .animate-float,
+.mj-hero .animate-float-slow {
+  border: 2.5px solid var(--mj-line);
+  box-shadow: 0 5px 0 var(--mj-line);
+}
+
+/* زخارف عائمة */
+.mj-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mj-s {
+  position: absolute;
+  stroke: var(--mj-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--mj-line) 35%, transparent));
+}
+:root.dark .mj-s {
+  stroke: #07031a;
+}
+.mj-s-yellow { fill: var(--mj-yellow); }
+.mj-s-pink { fill: var(--mj-pink); }
+.mj-s-mint { fill: var(--mj-mint); }
+.mj-s-sky { fill: var(--mj-sky); }
+.mj-pos-a { top: 12%; right: 3%; width: 46px; }
+.mj-pos-b { top: 8%; left: 44%; width: 34px; }
+.mj-pos-c { bottom: 14%; right: 5%; width: 64px; }
+.mj-pos-d { bottom: 10%; left: 3%; width: 42px; }
+.mj-pos-e { top: 22%; left: 2%; width: 56px; }
+.mj-pos-f { bottom: 26%; left: 47%; width: 28px; }
+@media (max-width: 767px) {
+  .mj-pos-b, .mj-pos-c, .mj-pos-e, .mj-pos-f { display: none; }
+  .mj-pos-a { width: 34px; top: 4%; }
+  .mj-pos-d { width: 32px; bottom: 3%; }
+}
+@keyframes mj-bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+.mj-bob { animation: mj-bob 5s ease-in-out infinite; }
+.mj-bob-2 { animation: mj-bob 6.5s ease-in-out -2s infinite; }
+.mj-bob-3 { animation: mj-bob 7.5s ease-in-out -4s infinite; }
+
+/* شريط لاصق متحرك */
+.mj-tape {
+  position: relative;
+  z-index: 5;
+  margin-inline: -4%;
+  padding: 0.7rem 0;
+  overflow: hidden;
+  transform: rotate(-1.6deg);
+  background: var(--mj-yellow);
+  border-block: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+.mj-tape-track {
+  display: flex;
+  width: max-content;
+  animation: mj-tape 36s linear infinite;
+}
+.mj-tape-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.mj-tape-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline-end: 1.5rem;
+  white-space: nowrap;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--mj-ink);
+}
+.mj-tape-star {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: var(--mj-pink);
+  stroke: var(--mj-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+@keyframes mj-tape {
+  from { transform: translateX(0); }
+  to { transform: translateX(16.6667%); }
+}
+
+/* ───────────── 7) الأقسام: شريط بحواف متموّجة ───────────── */
+.mj-home .section-alt {
+  background: var(--mj-band);
+}
+.mj-home .section-alt::before,
+.mj-home .section-alt::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 44px 22px;
+}
+.mj-home .section-alt::before {
+  top: -21px;
+  background-image: radial-gradient(circle at 22px 22px, var(--mj-band) 22px, transparent 22.5px);
+}
+.mj-home .section-alt::after {
+  bottom: -21px;
+  background-image: radial-gradient(circle at 22px 0, var(--mj-band) 22px, transparent 22.5px);
+}
+
+/* ───────────── 8) من نحن + آراء العملاء + CTA ───────────── */
+.mj-home [class*='rounded-[var(--radius-xl)]'][class*='shadow-card'] {
+  border: 3px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: 0 8px 0 var(--mj-line);
+}
+.mj-home .-rotate-3 {
+  background-image: none;
+  background-color: var(--mj-pink);
+  border: 3px solid var(--mj-edge-b);
+}
+.mj-home [class*='aspect-[4/5]'][class*='border-white/40'] {
+  border: 4px solid var(--mj-line);
+  box-shadow: 0 8px 0 var(--mj-line);
+}
+
+.mj-home .rv-card {
+  border: 2.5px solid var(--mj-line);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--mj-line);
+}
+.mj-home .rv-card:hover {
+  border-color: var(--mj-line);
+  box-shadow: 0 9px 0 var(--mj-line);
+}
+.mj-home .rv-set .rv-card:nth-child(4n + 2) { background: #fff6d2; }
+.mj-home .rv-set .rv-card:nth-child(4n + 3) { background: #ffe9f3; }
+.mj-home .rv-set .rv-card:nth-child(4n) { background: #e3faf4; }
+:root.dark .mj-home .rv-set .rv-card:nth-child(4n + 2) { background: #2a1f5e; }
+:root.dark .mj-home .rv-set .rv-card:nth-child(4n + 3) { background: #34195a; }
+:root.dark .mj-home .rv-set .rv-card:nth-child(4n) { background: #14304a; }
+.mj-home .rv-avatar {
+  border: 2.5px solid var(--mj-line);
+}
+.mj-home .rv-quote {
+  color: var(--color-orange-500);
+  opacity: 0.2;
+}
+
+/* بانر الدعوة: بنفسجي → وردي بإطار وظل صلب + زر أصفر */
+.mj-home [class*='from-accent-500'][class*='via-accent-600'] {
+  background-image: linear-gradient(135deg, #5a32c8 0%, #7a4ae8 55%, #c13a86 100%);
+  border: 3px solid var(--mj-line);
+  border-radius: 40px;
+  box-shadow: 0 10px 0 var(--mj-line);
+}
+:root.dark .mj-home [class*='from-accent-500'][class*='via-accent-600'] {
+  background-image: linear-gradient(135deg, #3a1f9a 0%, #5a32c8 55%, #a02d78 100%);
+  box-shadow: 0 10px 0 #07031a, 0 0 60px -10px rgba(122, 74, 232, 0.55);
+}
+.mj-home a[class*='rounded-full'][class*='bg-white'] {
+  background: var(--mj-yellow);
+  color: var(--mj-ink);
+  border: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+.mj-home a[class*='rounded-full'][class*='bg-white']:hover {
+  box-shadow: 0 9px 0 var(--mj-edge-s);
+}
+
+/* ───────────── 9) تقليل الحركة ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .mj-bob, .mj-bob-2, .mj-bob-3, .mj-tape-track { animation: none; }
+}

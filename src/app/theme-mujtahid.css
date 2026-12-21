@@ -1,0 +1,1387 @@
+/* =====================================================================
+   ثيم الموقع الجديد — روح "مجتهد وأميرة" + عالم الملابس
+   • ستيكرز بإطار حبري وظل صلب، أزرار كبسولة، ألوان بنفسجي/وردي/أصفر
+   • لمسات ملابس: غرز (خياطة) وحواف قص متعرجة وشريط قياس وأزرار ومقص
+   • يشمل: الصفحات العامة + لوحة الطالب + لوحة المدير
+   • الوضعان: فاتح (افتراضي) وداكن (html.dark)
+   • هو الثيم الأساسي والوحيد للموقع — وسم <html data-design="mj"> ثابت في layout.tsx
+     (قواعد الملف مقيَّدة به عبر :where() بدون زيادة في الـspecificity).
+   • يُستورد في layout.tsx بعد globals.css
+   ===================================================================== */
+
+html:where([data-design='mj']):root {
+  
+  --color-orange-50: #f3f0fa;
+  --color-orange-100: #e7e1f5;
+  --color-orange-200: #d3c9ec;
+  --color-orange-300: #b9a9df;
+  --color-orange-400: #9a86cf;
+  --color-orange-500: #7f69bd;
+  --color-orange-600: #66519f;
+  --color-orange-700: #53427f;
+  --color-orange-800: #413464;
+  --color-orange-900: #2f2549;
+  
+  --color-navy-50: #fbeef2;
+  --color-navy-100: #f6dde6;
+  --color-navy-200: #eebccd;
+  --color-navy-300: #e49fb6;
+  --color-navy-400: #d9839f;
+  --color-navy-500: #c76a89;
+  --color-navy-600: #b0587a;
+  --color-navy-700: #864358;
+  --color-navy-800: #66344a;
+  --color-navy-900: #2e2744;
+
+  --color-bg-default: #f6f2ea;
+  --color-bg-end: #eee9f0;
+  --color-bg-gradient-start: #f6f2ea;
+  --color-bg-gradient-end: #eee9f0;
+  --color-bg-secondary: #fbf9f4;
+  --color-surface-glass: #fbf9f4;
+  --color-header-bg: rgba(251, 249, 244, 0.92);
+  --color-text-primary: #2e2744;
+  /* تباين محسّن (WCAG AA) على الخلفية #f6f2ea:
+     secondary 7.7→9.1 | muted 4.8→6.4 | disabled 2.3→3.9 */
+  --color-text-secondary: #443d5c;
+  --color-text-muted: #5a5474;
+  --color-text-disabled: #7a7592;
+  color-scheme: light;
+
+  --glass-white-4: rgba(46, 39, 68, 0.05);
+  --glass-white-6: rgba(46, 39, 68, 0.07);
+  --glass-white-8: rgba(46, 39, 68, 0.09);
+  --glass-white-10: rgba(46, 39, 68, 0.12);
+  --glass-white-15: rgba(46, 39, 68, 0.18);
+  --glass-white-20: rgba(46, 39, 68, 0.26);
+  --glass-white-60: rgba(46, 39, 68, 0.6);
+
+  --radius-sm: 0.7rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.75rem;
+  --radius-xl: 2.25rem;
+
+  
+  --mj-yellow: #eec968;
+  --mj-pink: #d9839f;
+  --mj-lilac: #c9bfe6;
+  --mj-line: #2e2744; 
+  --mj-edge-b: #2e2744; 
+  --mj-edge-s: #2e2744; 
+  --mj-ink: #2e2744; 
+  --mj-hl: inset 0 0 0 0 transparent;
+  --mj-stitch: #d9839f;
+  --mj-band: #ece6ee;
+  --mj-grad: linear-gradient(110deg, #66519f 0%, #b0587a 45%, #66519f 100%);
+
+  --accent-soft: color-mix(in srgb, var(--color-orange-500) 12%, transparent);
+  --accent-soft-2: color-mix(in srgb, var(--color-orange-500) 20%, transparent);
+  --accent-line: color-mix(in srgb, var(--color-orange-500) 42%, transparent);
+  --shadow-accent: 0 14px 34px -10px color-mix(in srgb, var(--color-orange-500) 50%, transparent);
+  --shadow-card-lg: 0 18px 44px -14px rgba(46, 39, 68, 0.28);
+  --color-accent-text: var(--color-orange-700);
+  --color-accent-solid: var(--color-orange-600);
+  --color-accent-solid-hover: var(--color-orange-700);
+  --gold: #eec968;
+  --focus-ring: #53427f;
+  --focus-ring-halo: rgba(255, 255, 255, 0.85);
+  --gold-soft: color-mix(in srgb, #eec968 26%, transparent);
+}
+html:where([data-design='mj']):root.dark {
+  /* خلفيات أغمق (كانت فاتحة نسبيًا) */
+  --color-bg-default: #100e1b;
+  --color-bg-end: #151326;
+  --color-bg-gradient-start: #100e1b;
+  --color-bg-gradient-end: #151326;
+  --color-bg-secondary: #1a1830;
+  --color-surface-glass: #1a1830;
+  --color-header-bg: rgba(16, 14, 27, 0.94);
+  /* «الليلكي» كان فاتحًا ثابتًا في الداكن؛ صار بنفسجيًا عميقًا */
+  --mj-lilac: #2b2450;
+  --color-text-primary: #e9e5f2;
+  --color-text-secondary: #cfc8e3;
+  --color-text-muted: #b9b2d1;     /* 6.9 → 8.6 */
+  --color-text-disabled: #948dad;  /* 4.1 → 5.5 */
+  color-scheme: dark;
+
+  --glass-white-4: rgba(207, 200, 227, 0.06);
+  --glass-white-6: rgba(207, 200, 227, 0.08);
+  --glass-white-8: rgba(207, 200, 227, 0.10);
+  --glass-white-10: rgba(207, 200, 227, 0.14);
+  --glass-white-15: rgba(207, 200, 227, 0.20);
+  --glass-white-20: rgba(207, 200, 227, 0.28);
+  --glass-white-60: rgba(207, 200, 227, 0.66);
+
+  --mj-yellow: #dfbc62;
+  --mj-pink: #dc8ca8;
+  --mj-line: #8b79c9; /* إطار الحقول/البطاقات في الداكن: تباين 3.0 → 4.7 (الحد الأدنى للمكوّنات 3:1) */
+  --mj-edge-b: #14112a; /* إطار الأزرار الصفراء */
+  --mj-edge-s: #a77c12; /* ظل صلب ذهبي غامق تحت الأزرار/الوسوم */
+  --mj-hl: inset 0 2px 0 rgba(255, 255, 255, 0.09); 
+  --mj-stitch: #e8a6bd;
+  --mj-band: #16142a;
+  --mj-grad: linear-gradient(110deg, #c8bbee 0%, #e8a6bd 40%, #dfbc62 75%, #c8bbee 100%);
+
+  --accent-soft: color-mix(in srgb, var(--color-orange-400) 18%, transparent);
+  --accent-soft-2: color-mix(in srgb, var(--color-orange-400) 28%, transparent);
+  --accent-line: color-mix(in srgb, var(--color-orange-400) 52%, transparent);
+  --shadow-accent: 0 14px 34px -10px rgba(127, 105, 189, 0.65);
+  --shadow-card-lg: 0 22px 50px -16px rgba(0, 0, 0, 0.7);
+  --color-accent-text: #c8bbee;
+  --focus-ring: #e8dffa;
+  --focus-ring-halo: rgba(26, 24, 40, 0.9);
+  --color-accent-solid: #6a55b0;        /* نص أبيض عليه: 4.5 → 5.9 */
+  --color-accent-solid-hover: #5f49a8;  /* 7.0 */
+}
+html:where([data-design='mj']):root.dark .text-accent,
+html:where([data-design='mj']):root.dark .text-accent-500,
+html:where([data-design='mj']):root.dark .text-accent-600,
+html:where([data-design='mj']):root.dark .text-accent-700 {
+  color: #c8bbee;
+}
+html:where([data-design='mj']):root.dark .text-accent-800,
+html:where([data-design='mj']):root.dark .text-accent-900 {
+  color: #e7e1f5;
+}
+html:where([data-design='mj']):root body {
+  background: var(--color-bg-default);
+}
+:where(html[data-design='mj']) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(217, 131, 159, 0.10), transparent 34%),
+    radial-gradient(circle at 96% 16%, rgba(238, 201, 104, 0.12), transparent 30%),
+    radial-gradient(circle at 80% 88%, rgba(127, 105, 189, 0.09), transparent 38%);
+}
+html:where([data-design='mj']).dark body::before {
+  background:
+    radial-gradient(circle at 8% 4%, rgba(220, 140, 168, 0.07), transparent 36%),
+    radial-gradient(circle at 96% 14%, rgba(127, 105, 189, 0.14), transparent 42%),
+    radial-gradient(circle at 70% 92%, rgba(223, 188, 98, 0.04), transparent 36%);
+}
+:where(html[data-design='mj']) ::selection {
+  background: color-mix(in srgb, var(--mj-pink) 40%, transparent);
+}
+:where(html[data-design='mj']) .text-gradient-accent {
+  background-image: var(--mj-grad);
+  background-size: 220% auto;
+}
+:where(html[data-design='mj']) .bg-dots {
+  background-image: radial-gradient(rgba(102, 81, 159, 0.22) 1.2px, transparent 1.2px);
+}
+html:where([data-design='mj']).dark .bg-dots {
+  background-image: radial-gradient(rgba(207, 200, 227, 0.12) 1.2px, transparent 1.2px);
+}
+:where(html[data-design='mj']) .kicker {
+  color: var(--mj-ink);
+  font-weight: 800;
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+  transform: rotate(-2deg);
+}
+:where(html[data-design='mj']) .kicker::after {
+  display: none;
+}
+:where(html[data-design='mj']) button[data-variant] {
+  border-radius: 9999px;
+  font-weight: 800;
+  border: 2.5px solid var(--mj-edge-b);
+}
+:where(html[data-design='mj']) button[data-variant='primary'] {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  color: var(--mj-ink);
+  box-shadow: 0 5px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) button[data-variant='primary']:hover:not(:disabled) {
+  background-color: #f3d68c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) button[data-variant='primary']:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) button[data-variant='primary']:disabled {
+  background-color: var(--glass-white-8);
+  color: var(--color-text-disabled);
+  border-color: var(--glass-white-15);
+  box-shadow: none;
+}
+:where(html[data-design='mj']) button[data-variant='outline'] {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-accent-text);
+  border-color: var(--mj-line);
+  box-shadow: 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) button[data-variant='outline']:hover:not(:disabled) {
+  background-color: var(--color-accent-solid);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) button[data-variant='outline']:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) button[data-variant='secondary'],
+:where(html[data-design='mj']) button[data-variant='ghost'] {
+  border-width: 2px;
+}
+:where(html[data-design='mj']) .surface-card,
+:where(html[data-design='mj']) .panel {
+  background: var(--color-bg-secondary);
+  border: 2.5px solid var(--mj-line);
+  border-radius: 28px;
+  box-shadow: var(--mj-hl), 0 6px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .surface-card:not(.p-0) {
+  
+  outline: 2px dashed color-mix(in srgb, var(--mj-stitch) 45%, transparent);
+  outline-offset: -9px;
+}
+:where(html[data-design='mj']) .surface-card::before {
+  height: 8px;
+  border-radius: 25px 25px 0 0;
+  background: linear-gradient(90deg, var(--mj-yellow), var(--mj-pink), var(--color-orange-500));
+}
+:where(html[data-design='mj']) .surface-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--mj-line);
+  box-shadow: var(--mj-hl), 0 12px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) [class*='aspect-[16/10]'] {
+  border-bottom: 2.5px solid var(--mj-line);
+}
+:where(html[data-design='mj']) [role='dialog'] {
+  border: 3px solid var(--mj-line);
+  border-radius: 28px;
+  box-shadow: var(--mj-hl), 0 10px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .icon-tile {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .group:hover .icon-tile {
+  color: var(--mj-ink);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+  transform: rotate(-8deg) scale(1.08);
+}
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(1) .icon-tile,
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(1) .group:hover .icon-tile { background: var(--mj-yellow); }
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(2) .icon-tile,
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(2) .group:hover .icon-tile { background: var(--mj-pink); }
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(3) .icon-tile,
+:where(html[data-design='mj']) #after-hero .grid > *:nth-child(3) .group:hover .icon-tile { background: var(--mj-lilac); }
+:where(html[data-design='mj']) header[data-site-header] {
+  background: var(--color-header-bg);
+  border: 2.5px solid var(--mj-line);
+  box-shadow: 0 4px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) header[data-site-header]::after {
+  display: none;
+}
+:where(html[data-design='mj']) header[data-site-header] nav a {
+  border-radius: 9999px;
+  font-weight: 700;
+  border: 2px solid transparent;
+}
+:where(html[data-design='mj']) header[data-site-header] nav a[aria-current='page'] {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border-color: var(--mj-edge-b);
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) header[data-site-header] nav a:not([aria-current]):hover {
+  background: var(--accent-soft);
+}
+:where(html[data-design='mj']) .footer-root {
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(800px 320px at 90% -10%, color-mix(in srgb, var(--mj-pink) 14%, transparent), transparent 62%),
+    radial-gradient(700px 320px at 5% 115%, color-mix(in srgb, var(--color-orange-500) 14%, transparent), transparent 62%),
+    var(--mj-band);
+  border-top: 3px solid var(--mj-line);
+  padding-top: 5.5rem;
+}
+:where(html[data-design='mj']) .footer-root::before {
+  inset-inline: 0;
+  top: 0;
+  height: 14px;
+  background: conic-gradient(from 135deg at top, transparent 0deg, var(--color-bg-default) 1deg 90deg, transparent 91deg) top / 28px 100%;
+  animation: none;
+}
+:where(html[data-design='mj']) .footer-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' fill='none' stroke='%237f69bd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(48 60) rotate(-10)'><path d='M-14-14L-22-7L-16 0L-12-3V16H12V-3L16 0L22-7L14-14C9-8-9-8-14-14Z'/></g><g transform='translate(200 50) rotate(8)' stroke='%23c76a89'><path d='M0-1V-3C0-5 6-6 6-10C6-14-5-14-5-10'/><path d='M0-1L-21 11H21Z'/></g><g transform='translate(260 190) rotate(30)' stroke='%23b8943f'><circle cx='-8' cy='10' r='5'/><circle cx='8' cy='10' r='5'/><path d='M-5 6L10-14M5 6L-10-14'/></g><g transform='translate(120 170)' stroke='%237fa596'><circle r='11'/><circle r='6'/></g><g transform='translate(40 250) rotate(-14)'><rect x='-22' y='-7' width='44' height='14' rx='2.5'/><path d='M-15-7V-1M-8-7V1M-1-7V-1M6-7V1M13-7V-1'/></g></svg>");
+  background-size: 300px 300px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+html:where([data-design='mj']).dark .footer-root::after { opacity: 0.14; }
+:where(html[data-design='mj']) .footer-root > div[class*='opacity-[0.07]'] { display: none; }
+:where(html[data-design='mj']) .footer-root .animate-blob { display: none; }
+:where(html[data-design='mj']) .footer-root .text-white { color: var(--color-text-primary); }
+:where(html[data-design='mj']) .footer-root .text-slate-200,
+:where(html[data-design='mj']) .footer-root .text-slate-300 { color: var(--color-text-secondary); }
+:where(html[data-design='mj']) .footer-root .text-slate-400 { color: var(--color-text-muted); }
+:where(html[data-design='mj']) .footer-root .text-accent-300 { color: var(--color-accent-text); }
+:where(html[data-design='mj']) .footer-root .border-white\/10 { border-color: var(--accent-line); border-top-style: dashed; border-top-width: 2px; }
+:where(html[data-design='mj']) .footer-root .bg-white\/30 { background: var(--mj-stitch); }
+:where(html[data-design='mj']) .footer-root .link-slide:hover { color: var(--color-accent-text); }
+:where(html[data-design='mj']) .footer-root .bg-accent-500\/20 {
+  background: var(--accent-soft-2);
+  border: 2px solid var(--accent-line);
+}
+:where(html[data-design='mj']) .footer-root [class*='from-accent-500'][class*='h-12'] {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  color: var(--mj-ink);
+  border: 2.5px solid var(--mj-edge-b);
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .footer-link { color: var(--color-text-secondary); font-weight: 600; }
+:where(html[data-design='mj']) .footer-link:hover { color: var(--color-accent-text); }
+:where(html[data-design='mj']) .footer-link::before { background: var(--mj-pink); }
+:where(html[data-design='mj']) .footer-social {
+  color: var(--color-accent-text);
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--mj-line);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .footer-social:hover {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border-color: var(--mj-edge-b);
+  box-shadow: 0 5px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .footer-contact {
+  background: var(--color-bg-secondary);
+  border: 2px dashed var(--accent-line);
+  border-radius: 16px;
+}
+:where(html[data-design='mj']) .footer-contact:hover { border-color: var(--mj-pink); }
+:where(html[data-design='mj']) .footer-root h4::after { background: var(--mj-yellow); }
+:where(html[data-design='mj']) .footer-root .mj-footer-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  color: var(--color-accent-text);
+  opacity: 0.8;
+}
+:where(html[data-design='mj']) .footer-root .mj-footer-icons::before,
+:where(html[data-design='mj']) .footer-root .mj-footer-icons::after {
+  content: '';
+  flex: 1;
+  max-width: 220px;
+  border-top: 2px dashed var(--accent-line);
+}
+:where(html[data-design='mj']) .section-alt {
+  background: var(--mj-band);
+}
+:where(html[data-design='mj']) .section-alt::before,
+:where(html[data-design='mj']) .section-alt::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 11px;
+  pointer-events: none;
+}
+:where(html[data-design='mj']) .section-alt::before {
+  top: -10px;
+  background: conic-gradient(from -45deg at bottom, transparent 0deg, var(--mj-band) 1deg 90deg, transparent 91deg) bottom / 22px 100%;
+}
+:where(html[data-design='mj']) .section-alt::after {
+  bottom: -10px;
+  background: conic-gradient(from 135deg at top, transparent 0deg, var(--mj-band) 1deg 90deg, transparent 91deg) top / 22px 100%;
+}
+:where(html[data-design='mj']) .mj-hero {
+  position: relative;
+}
+:where(html[data-design='mj']) .mj-hero .animate-spin-slow {
+  display: none;
+}
+:where(html[data-design='mj']) .mj-hero .rotate-3 {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  opacity: 1;
+  border: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .mj-hero [class*='border-white/40'] {
+  border: 4px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: 0 10px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .mj-hero .animate-float,
+:where(html[data-design='mj']) .mj-hero .animate-float-slow {
+  border: 2.5px solid var(--mj-line);
+  box-shadow: 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .mj-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+:where(html[data-design='mj']) .mj-s {
+  position: absolute;
+  stroke: var(--mj-line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--mj-line) 30%, transparent));
+}
+:where(html[data-design='mj']) .mj-s-yellow { fill: var(--mj-yellow); }
+:where(html[data-design='mj']) .mj-s-pink { fill: var(--mj-pink); }
+:where(html[data-design='mj']) .mj-s-lilac { fill: var(--mj-lilac); }
+:where(html[data-design='mj']) .mj-pos-a { top: 12%; right: 3%; width: 54px; }
+:where(html[data-design='mj']) .mj-pos-b { top: 8%; left: 44%; width: 36px; }
+:where(html[data-design='mj']) .mj-pos-c { bottom: 14%; right: 5%; width: 60px; }
+:where(html[data-design='mj']) .mj-pos-d { bottom: 10%; left: 3%; width: 46px; }
+:where(html[data-design='mj']) .mj-pos-e { top: 22%; left: 2%; width: 58px; }
+:where(html[data-design='mj']) .mj-pos-f { bottom: 26%; left: 47%; width: 34px; }
+@media (max-width: 767px){
+:where(html[data-design='mj']) .mj-pos-b,
+:where(html[data-design='mj']) .mj-pos-c,
+:where(html[data-design='mj']) .mj-pos-e,
+:where(html[data-design='mj']) .mj-pos-f { display: none; }
+:where(html[data-design='mj']) .mj-pos-a { width: 38px; top: 4%; }
+:where(html[data-design='mj']) .mj-pos-d { width: 36px; bottom: 3%; }
+}
+@keyframes mj-bob{
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+:where(html[data-design='mj']) .mj-bob { animation: mj-bob 5s ease-in-out infinite; }
+:where(html[data-design='mj']) .mj-bob-2 { animation: mj-bob 6.5s ease-in-out -2s infinite; }
+:where(html[data-design='mj']) .mj-bob-3 { animation: mj-bob 7.5s ease-in-out -4s infinite; }
+:where(html[data-design='mj']) .mj-tape {
+  position: relative;
+  z-index: 5;
+  margin-inline: -4%;
+  padding: 0.65rem 0 1.15rem;
+  overflow: hidden;
+  transform: rotate(-0.8deg);
+  background:
+    repeating-linear-gradient(90deg, var(--mj-ink) 0 2px, transparent 2px 12px) bottom / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--mj-ink) 0 3px, transparent 3px 60px) bottom / 100% 13px no-repeat,
+    var(--mj-yellow);
+  border-block: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .mj-tape-track {
+  display: flex;
+  width: max-content;
+  animation: mj-tape 40s linear infinite;
+}
+:where(html[data-design='mj']) .mj-tape-set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+:where(html[data-design='mj']) .mj-tape-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline-end: 1.5rem;
+  white-space: nowrap;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--mj-ink);
+}
+:where(html[data-design='mj']) .mj-tape-btn {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: var(--mj-pink);
+  stroke: var(--mj-ink);
+  stroke-width: 3;
+}
+@keyframes mj-tape{
+  from { transform: translateX(0); }
+  to { transform: translateX(16.6667%); }
+}
+:where(html[data-design='mj']) .rv-card {
+  border: 2.5px solid var(--mj-line);
+  border-radius: 24px;
+  box-shadow: var(--mj-hl), 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .rv-card:hover {
+  border-color: var(--mj-line);
+  box-shadow: var(--mj-hl), 0 9px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .rv-set .rv-card:nth-child(3n + 2) { background: #fbf0cf; }
+:where(html[data-design='mj']) .rv-set .rv-card:nth-child(3n) { background: #fae9ef; }
+html:where([data-design='mj']).dark .rv-set .rv-card:nth-child(3n + 2) { background: #2d2948; }
+html:where([data-design='mj']).dark .rv-set .rv-card:nth-child(3n) { background: #34283f; }
+:where(html[data-design='mj']) .rv-avatar { border: 2.5px solid var(--mj-line); }
+:where(html[data-design='mj']) .rv-quote { color: var(--color-orange-500); opacity: 0.2; }
+:where(html[data-design='mj']) [class*='rounded-[var(--radius-xl)]'][class*='shadow-card'] {
+  border: 3px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: var(--mj-hl), 0 8px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .-rotate-3 {
+  background-image: none;
+  background-color: var(--mj-pink);
+  border: 3px solid var(--mj-edge-b);
+}
+:where(html[data-design='mj']) [class*='aspect-[4/5]'][class*='border-white/40'] {
+  border: 4px solid var(--mj-line);
+  box-shadow: 0 8px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) [class*='from-accent-500'][class*='via-accent-600'] {
+  background-image: linear-gradient(135deg, #66519f 0%, #7f69bd 55%, #a8587d 100%);
+  border: 3px solid var(--mj-line);
+  border-radius: 40px;
+  box-shadow: 0 10px 0 var(--mj-line);
+}
+html:where([data-design='mj']).dark [class*='from-accent-500'][class*='via-accent-600'] {
+  background-image: linear-gradient(135deg, #4a3b86 0%, #66519f 55%, #8d4c6e 100%);
+  box-shadow: 0 10px 0 #0f0d1a, 0 0 60px -10px rgba(127, 105, 189, 0.55);
+}
+:where(html[data-design='mj']) a.btn-shine[class*='bg-white'] {
+  background: var(--mj-yellow);
+  color: var(--mj-ink);
+  border: 3px solid var(--mj-edge-b);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) a.btn-shine[class*='bg-white']:hover {
+  box-shadow: 0 9px 0 var(--mj-edge-s);
+}
+@media (prefers-reduced-motion: reduce){
+:where(html[data-design='mj']) .mj-bob,
+:where(html[data-design='mj']) .mj-bob-2,
+:where(html[data-design='mj']) .mj-bob-3,
+:where(html[data-design='mj']) .mj-tape-track { animation: none; }
+}
+html:where([data-design='mj']):root { scroll-behavior: smooth; }
+:where(html[data-design='mj']) body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+  background-size: 340px 340px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340' fill='none' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(52 56) rotate(-10)' stroke='%237f69bd'><path d='M-14-14L-22-7L-16 0L-12-3V16H12V-3L16 0L22-7L14-14C9-8-9-8-14-14Z'/></g><g transform='translate(190 48) rotate(8)' stroke='%23c76a89'><path d='M0-1V-3C0-5 6-6 6-10C6-14-5-14-5-10'/><path d='M0-1L-21 11H21Z'/></g><g transform='translate(288 120) rotate(30)' stroke='%23b8943f'><circle cx='-8' cy='10' r='5'/><circle cx='8' cy='10' r='5'/><path d='M-5 6L10-14M5 6L-10-14'/></g><g transform='translate(110 140)' stroke='%237fa596'><circle r='11'/><circle r='6'/><circle cx='-2.5' cy='-2.5' r='1' fill='%237fa596' stroke='none'/><circle cx='2.5' cy='-2.5' r='1' fill='%237fa596' stroke='none'/><circle cx='-2.5' cy='2.5' r='1' fill='%237fa596' stroke='none'/><circle cx='2.5' cy='2.5' r='1' fill='%237fa596' stroke='none'/></g><g transform='translate(236 214) rotate(-6)' stroke='%23c76a89'><path d='M-6-16L-9-4L-18 16H18L9-4L6-16'/><path d='M-6-16C-3-10 3-10 6-16'/><path d='M-9-4H9'/></g><g transform='translate(60 232) rotate(-18)' stroke='%237f69bd'><rect x='-22' y='-7' width='44' height='14' rx='2.5'/><path d='M-15-7V-1M-8-7V1M-1-7V-1M6-7V1M13-7V-1'/></g><g transform='translate(168 290) rotate(20)' stroke='%23b8943f'><path d='M-14 14L14-14'/><ellipse cx='11' cy='-11' rx='1.6' ry='3.2' transform='rotate(45 11 -11)'/><path d='M13-13C24-8 6 0 14 9S22 20 28 14'/></g><g transform='translate(300 300) rotate(12) scale(.7)' stroke='%237fa596'><path d='M-14-14L-22-7L-16 0L-12-3V16H12V-3L16 0L22-7L14-14C9-8-9-8-14-14Z'/></g><circle cx='150' cy='20' r='3' fill='%23c9bfe6' stroke='none'/><circle cx='20' cy='150' r='3' fill='%23e49fb6' stroke='none'/><circle cx='320' cy='224' r='3' fill='%23eec968' stroke='none'/><circle cx='118' cy='238' r='3' fill='%23c9bfe6' stroke='none'/></svg>");
+}
+html:where([data-design='mj']).dark body::after { opacity: 0.08; }
+html:where([data-design='mj']):root { scrollbar-color: var(--color-orange-500) var(--color-bg-end); }
+html:where([data-design='mj'])::-webkit-scrollbar,
+:where(html[data-design='mj']) ::-webkit-scrollbar { width: 13px; height: 13px; }
+html:where([data-design='mj'])::-webkit-scrollbar-track,
+:where(html[data-design='mj']) ::-webkit-scrollbar-track { background: var(--color-bg-end); }
+html:where([data-design='mj'])::-webkit-scrollbar-thumb,
+:where(html[data-design='mj']) ::-webkit-scrollbar-thumb {
+  background: var(--color-orange-500);
+  border: 3px solid var(--color-bg-end);
+  border-radius: 9999px;
+}
+html:where([data-design='mj'])::-webkit-scrollbar-thumb:hover,
+:where(html[data-design='mj']) ::-webkit-scrollbar-thumb:hover { background: var(--mj-pink); }
+:where(html[data-design='mj']) :focus-visible {
+  /* حلقة تركيز بتباين ≥ 3:1 في الوضعين (الوردي القديم كان 2.4:1 في الفاتح) + حلقة بيضاء/داكنة داخلية للفصل */
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-ring-halo);
+}
+:where(html[data-design='mj']) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']),
+:where(html[data-design='mj']) select,
+:where(html[data-design='mj']) textarea {
+  border: 2.5px solid var(--mj-line);
+  border-radius: 16px;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+:where(html[data-design='mj']) input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):focus,
+:where(html[data-design='mj']) select:focus,
+:where(html[data-design='mj']) textarea:focus {
+  outline: none;
+  border-color: var(--mj-line);
+  box-shadow: 0 4px 0 var(--mj-yellow), 0 0 0 4px var(--accent-soft-2);
+  transform: translateY(-1px);
+}
+:where(html[data-design='mj']) input::placeholder,
+:where(html[data-design='mj']) textarea::placeholder { color: var(--color-text-muted); opacity: 1; } /* كان disabled بتباين 2.3:1 */
+:where(html[data-design='mj']) input[type='checkbox'],
+:where(html[data-design='mj']) input[type='radio'] { accent-color: var(--color-orange-500); }
+:where(html[data-design='mj']) input[type='range'] { accent-color: var(--mj-pink); }
+:where(html[data-design='mj']) input[type='file']::file-selector-button {
+  margin-inline-end: 0.75rem;
+  padding: 0.4rem 1rem;
+  font-weight: 800;
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 9999px;
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+  cursor: pointer;
+}
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-600'][class*='to-accent-700'],
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-500'][class*='to-accent-600']:not([class*='h-12'][class*='w-12']) {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  color: var(--mj-ink);
+  font-weight: 800;
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 9999px;
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-600'][class*='to-accent-700']:hover:not(:disabled),
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-500'][class*='to-accent-600']:not([class*='h-12'][class*='w-12']):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+  filter: none;
+}
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-600'][class*='to-accent-700']:active:not(:disabled),
+:where(html[data-design='mj']) :is(a, button):not([data-variant])[class*='from-accent-500'][class*='to-accent-600']:not([class*='h-12'][class*='w-12']):active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) h2 + div[class*='mt-5'] > span[class*='h-1'] {
+  height: 0;
+  background: none;
+  border-radius: 0;
+  border-top: 3px dashed var(--mj-pink);
+}
+:where(html[data-design='mj']) h2 + div[class*='mt-5'] > span[class*='w-14'] { width: 3.75rem; }
+:where(html[data-design='mj']) h2 + div[class*='mt-5'] > span[class*='w-3 '] {
+  width: auto;
+  border: 0;
+  line-height: 1;
+}
+:where(html[data-design='mj']) h2 + div[class*='mt-5'] > span[class*='w-3 ']::before {
+  content: '✂';
+  display: block;
+  font-size: 1.15rem;
+  color: var(--mj-pink);
+  transform: translateY(-2px) scaleX(-1);
+}
+:where(html[data-design='mj']) h2 + div[class*='mt-5'] > span[class*='w-1.5'] { width: 1.75rem; border-color: var(--mj-yellow); }
+:where(html[data-design='mj']) [role='progressbar'] {
+  border: 2px solid var(--mj-line);
+  background-color: var(--color-bg-secondary);
+}
+:where(html[data-design='mj']) [role='progressbar'] > div,
+:where(html[data-design='mj']) [class*='bg-gradient-to-l'][class*='from-accent-500'][class*='to-accent-700'] {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0 9px, transparent 9px 18px),
+    linear-gradient(to left, var(--mj-pink), var(--color-orange-500));
+  background-size: 26px 26px, 100% 100%;
+  animation: mj-stripes 1.2s linear infinite;
+}
+@keyframes mj-stripes{
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 26px 0, 0 0; }
+}
+:where(html[data-design='mj']) [class*='from-[#0f172a]'][class*='via-[#1e1b4b]'] {
+  background-image: linear-gradient(135deg, #2e2744 0%, #66519f 55%, #a8587d 100%);
+  border: 3px solid var(--mj-line);
+  border-radius: 32px;
+  box-shadow: 0 8px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .cp-hero {
+  border: 3px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: var(--mj-hl), 0 8px 0 var(--mj-line);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--mj-yellow) 28%, transparent), transparent 45%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--mj-pink) 22%, transparent), transparent 50%),
+    var(--color-bg-secondary);
+}
+:where(html[data-design='mj']) .cp-hero::before {
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(102, 81, 159, 0.22) 1.4px, transparent 1.4px);
+}
+html:where([data-design='mj']).dark .cp-hero::before { background-image: radial-gradient(rgba(207, 200, 227, 0.14) 1.4px, transparent 1.4px); }
+:where(html[data-design='mj']) .cp-thumb { border-bottom: 2.5px solid var(--mj-line); }
+:where(html[data-design='mj']) .cp-play {
+  background: var(--mj-yellow);
+  color: var(--mj-ink);
+  border: 3px solid var(--mj-edge-b);
+  box-shadow: 0 5px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .cp-mobile-bar {
+  border-top: 3px solid var(--mj-line);
+  background: var(--color-bg-secondary);
+}
+:where(html[data-design='mj']) header[data-site-header] nav a { transition: transform 0.18s ease, background-color 0.18s ease; }
+:where(html[data-design='mj']) header[data-site-header] nav a:not([aria-current]):hover { transform: translateY(-2px) rotate(-1.5deg); }
+:where(html[data-design='mj']) header[data-site-header] a[href='/'] img { transition: transform 0.3s ease; }
+:where(html[data-design='mj']) header[data-site-header] a[href='/']:hover img { transform: rotate(-3deg) scale(1.05); }
+:where(html[data-design='mj']) a[class*='z-[700]'] > :is(span, div, svg) { filter: drop-shadow(0 4px 0 var(--mj-line)); }
+:where(html[data-design='mj']) .dash-grid { position: relative; }
+:where(html[data-design='mj']) .dash-aside {
+  border: 3px solid var(--mj-line);
+  border-radius: 28px;
+  background: var(--color-bg-secondary);
+  box-shadow: var(--mj-hl), 0 7px 0 var(--mj-line);
+  outline: 2px dashed color-mix(in srgb, var(--mj-stitch) 50%, transparent);
+  outline-offset: -9px;
+}
+:where(html[data-design='mj']) .dash-profile { border-bottom: 2.5px dashed var(--mj-stitch); }
+:where(html[data-design='mj']) .dash-profile > span:first-child {
+  border: 3px solid var(--mj-line);
+  background: linear-gradient(135deg, var(--color-orange-500), var(--mj-pink));
+  box-shadow: 0 0 0 3px var(--mj-yellow), 0 4px 0 3px var(--mj-line);
+}
+:where(html[data-design='mj']) p.dash-label {
+  color: var(--mj-stitch);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+:where(html[data-design='mj']) p.dash-label::before {
+  content: '✂ ';
+  display: inline-block;
+  transform: scaleX(-1);
+}
+:where(html[data-design='mj']) .dash-link {
+  border: 2.5px solid transparent;
+  border-radius: 9999px;
+  font-weight: 800;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+:where(html[data-design='mj']) .dash-link:hover:not([aria-current='page']) {
+  background: var(--accent-soft-2);
+  transform: translateX(-4px);
+}
+:where(html[data-design='mj']) .dash-link[aria-current='page'] {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border-color: var(--mj-edge-b);
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .dash-link[aria-current='page'] > span:first-child {
+  color: #fff;
+  background: var(--color-orange-600);
+  background-image: none;
+  border: 2px solid var(--mj-edge-b);
+}
+:where(html[data-design='mj']) .dash-link:hover > span:first-child { transform: rotate(-8deg) scale(1.08); }
+:where(html[data-design='mj']) .dash-link > span:first-child { transition: transform 0.2s ease, background-color 0.2s ease; }
+:where(html[data-design='mj']) .dash-link > span.inline-flex { border: 2px solid var(--mj-edge-b); background: var(--mj-pink); color: var(--mj-ink); }
+:where(html[data-design='mj']) .dash-grid h1,
+:where(html[data-design='mj']) .dash-grid h2:not([class*='text-lg']):not([class*='text-base']):not([class*='text-sm']) { font-weight: 900; }
+:where(html[data-design='mj']) .dash-grid h1::after,
+:where(html[data-design='mj']) .admin-shell h1::after {
+  content: '';
+  display: block;
+  margin-top: 0.65rem;
+  height: 9px;
+  width: 4.5rem;
+  border: 2.5px solid var(--mj-line);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--mj-yellow) 0 45%, var(--mj-pink) 45% 100%);
+}
+:where(html[data-design='mj']) .dash-grid [class*='bg-[var(--color-bg-secondary)]'][class*='rounded-[var(--radius-lg)]']:not(.dash-aside),
+:where(html[data-design='mj']) .dash-grid [class*='bg-[var(--color-bg-default)]'][class*='rounded-[var(--radius-lg)]'] {
+  border: 2.5px solid var(--mj-line);
+  border-radius: 24px;
+  box-shadow: var(--mj-hl), 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .dash-grid table { border-collapse: separate; border-spacing: 0; width: 100%; }
+:where(html[data-design='mj']) .dash-grid thead th {
+  background: var(--mj-band);
+  color: var(--color-text-primary);
+  font-weight: 900;
+  border-bottom: 2.5px solid var(--mj-line);
+}
+:where(html[data-design='mj']) .dash-grid tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--mj-lilac) 14%, transparent); }
+:where(html[data-design='mj']) .dash-grid tbody tr:hover td { background: color-mix(in srgb, var(--mj-yellow) 20%, transparent); }
+:where(html[data-design='mj']) .admin-shell {
+  background:
+    radial-gradient(rgba(102, 81, 159, 0.09) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+    radial-gradient(900px circle at 0% 0%, color-mix(in srgb, var(--mj-pink) 18%, transparent), transparent 55%),
+    radial-gradient(800px circle at 100% 100%, color-mix(in srgb, var(--mj-yellow) 16%, transparent), transparent 55%),
+    var(--color-bg-end);
+}
+html:where([data-design='mj']).dark .admin-shell {
+  background:
+    radial-gradient(rgba(207, 200, 227, 0.07) 1.3px, transparent 1.3px) 0 0 / 28px 28px,
+    radial-gradient(900px circle at 0% 0%, rgba(220, 140, 168, 0.14), transparent 55%),
+    radial-gradient(800px circle at 100% 100%, rgba(127, 105, 189, 0.22), transparent 55%),
+    var(--color-bg-end);
+}
+:where(html[data-design='mj']) .admin-lock-bg {
+  background:
+    radial-gradient(rgba(102, 81, 159, 0.1) 1.5px, transparent 1.5px) 0 0 / 26px 26px,
+    radial-gradient(700px circle at 50% 0%, color-mix(in srgb, var(--mj-pink) 24%, transparent), transparent 60%),
+    var(--color-bg-end);
+}
+:where(html[data-design='mj']) .admin-sidebar {
+  background: var(--color-bg-secondary);
+  border-bottom: 3px solid var(--mj-line);
+  box-shadow: none;
+}
+@media (min-width: 1024px){
+:where(html[data-design='mj']) .admin-sidebar {
+    border-bottom: 0;
+    border-left: 3px solid var(--mj-line);
+    box-shadow: none;
+  }
+:where(html[data-design='mj']) .admin-sidebar::after {
+    content: '';
+    position: absolute;
+    inset-block: 6px;
+    left: 5px;
+    border-left: 2px dashed color-mix(in srgb, var(--mj-stitch) 60%, transparent);
+    pointer-events: none;
+  }
+}
+:where(html[data-design='mj']) .admin-sidebar .admin-brand-icon {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .admin-sidebar .admin-brand-icon svg { color: var(--mj-ink); }
+:where(html[data-design='mj']) .admin-nav-link {
+  border: 2.5px solid transparent;
+  border-radius: 9999px;
+  font-weight: 800;
+}
+:where(html[data-design='mj']) .admin-nav-link:hover {
+  color: var(--color-text-primary);
+  background: var(--accent-soft-2);
+}
+:where(html[data-design='mj']) .admin-nav-link.is-active {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border-color: var(--mj-edge-b);
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .admin-chip {
+  border: 2.5px solid var(--mj-line);
+  font-weight: 800;
+  box-shadow: 0 3px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-chip.is-active {
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border-color: var(--mj-edge-b);
+}
+:where(html[data-design='mj']) .admin-topbar {
+  border-bottom: 3px solid var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-topbar::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -10px;
+  border-top: 2px dashed var(--mj-stitch);
+  pointer-events: none;
+}
+:where(html[data-design='mj']) .admin-hero {
+  border: 3px solid var(--mj-line);
+  border-radius: 36px;
+  box-shadow: var(--mj-hl), 0 8px 0 var(--mj-line);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--mj-yellow) 32%, transparent), transparent 48%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--mj-pink) 28%, transparent), transparent 52%),
+    var(--color-bg-secondary);
+}
+:where(html[data-design='mj']) .admin-hero::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><path d='M24 3c2 14 8 20 21 21-13 2-19 8-21 21-2-13-8-19-21-21C16 23 22 17 24 3Z' fill='%23ffcb2e' stroke='%232a1466' stroke-width='3' stroke-linejoin='round'/></svg>") center / contain no-repeat;
+  animation: mj-bob 5s ease-in-out infinite;
+}
+:where(html[data-design='mj']) .admin-section-title > svg {
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0.4rem;
+  color: var(--mj-ink);
+  background: var(--mj-yellow);
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .admin-section-title::after {
+  height: 0;
+  background: none;
+  border-top: 2.5px dashed var(--mj-stitch);
+}
+:where(html[data-design='mj']) .admin-stat {
+  background: var(--color-bg-secondary);
+  border: 2.5px solid var(--mj-line);
+  border-radius: 24px;
+  box-shadow: var(--mj-hl), 0 6px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-stat::before { width: 7px; border-inline-start: 2.5px solid var(--mj-line); }
+:where(html[data-design='mj']) .admin-stat:hover {
+  transform: translateY(-5px);
+  border-color: var(--mj-line);
+  box-shadow: var(--mj-hl), 0 11px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-stat-icon {
+  border: 2.5px solid var(--mj-edge-b);
+  box-shadow: 0 3px 0 var(--mj-edge-s);
+  border-radius: 16px;
+}
+:where(html[data-design='mj']) .admin-shell [class*='bg-[var(--color-bg-secondary)]'][class*='rounded-[var(--radius-lg)]'] {
+  background: var(--color-bg-secondary);
+  border: 2.5px solid var(--mj-line);
+  border-radius: 24px;
+  box-shadow: var(--mj-hl), 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-shell [class*='bg-[var(--color-bg-secondary)]'][class*='rounded-[var(--radius-lg)]']:hover {
+  border-color: var(--mj-line);
+  box-shadow: var(--mj-hl), 0 8px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-shell button:not([data-variant])[class*='bg-accent-500'],
+:where(html[data-design='mj']) .admin-shell a:not([data-variant])[class*='bg-accent-500'] {
+  background-image: none;
+  background-color: var(--mj-yellow);
+  color: var(--mj-ink);
+  font-weight: 800;
+  border: 2.5px solid var(--mj-edge-b);
+  border-radius: 9999px;
+  box-shadow: 0 4px 0 var(--mj-edge-s);
+}
+:where(html[data-design='mj']) .admin-shell button:not([data-variant])[class*='bg-accent-500']:hover:not(:disabled),
+:where(html[data-design='mj']) .admin-shell a:not([data-variant])[class*='bg-accent-500']:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--mj-edge-s);
+  filter: none;
+}
+:where(html[data-design='mj']) .admin-shell button:not([data-variant])[class*='bg-accent-500']:disabled {
+  background-color: var(--glass-white-8);
+  color: var(--color-text-disabled);
+  border-color: var(--glass-white-15);
+  box-shadow: none;
+}
+:where(html[data-design='mj']) .admin-shell thead th {
+  background: var(--mj-band);
+  font-weight: 900;
+  border-bottom: 2.5px solid var(--mj-line);
+}
+:where(html[data-design='mj']) .admin-shell tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--mj-lilac) 14%, transparent); }
+:where(html[data-design='mj']) .admin-shell tbody tr:hover td { background: color-mix(in srgb, var(--mj-yellow) 20%, transparent); }
+:where(html[data-design='mj']) .admin-shell tbody td { border-bottom: 1.5px dashed var(--glass-white-15); }
+:where(html[data-design='mj']) .mj-hero h1 .hw {
+  display: inline-block;
+  font-weight: 900;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+:where(html[data-design='mj']) .mj-hero h1 .hw:hover { transform: translateY(-5px) rotate(-3deg) scale(1.06); }
+:where(html[data-design='mj']) .mj-hero h1 .hw-0 { color: var(--color-orange-600); }
+:where(html[data-design='mj']) .mj-hero h1 .hw-1 { color: var(--color-navy-500); transform: rotate(-1.5deg); }
+:where(html[data-design='mj']) .mj-hero h1 .hw-2 {
+  color: var(--mj-yellow);
+  -webkit-text-stroke: 7px var(--mj-line);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--mj-line);
+  transform: rotate(1.5deg);
+}
+:where(html[data-design='mj']) .mj-hero h1 .hw-3 { color: var(--color-orange-500); }
+html:where([data-design='mj']).dark .mj-hero h1 .hw-0 { color: #c8bbee; }
+html:where([data-design='mj']).dark .mj-hero h1 .hw-1 { color: #e8a6bd; }
+html:where([data-design='mj']).dark .mj-hero h1 .hw-3 { color: #e9e5f2; }
+:where(html[data-design='mj']) .mj-hero p.text-gradient-accent {
+  font-weight: 900;
+  text-decoration: underline wavy var(--mj-yellow) 3px;
+  text-underline-offset: 11px;
+  text-decoration-skip-ink: none;
+}
+:where(html[data-design='mj']) .mj-hero .kicker { font-size: 0.95rem; }
+:where(html[data-design='mj']) .mj-stamp {
+  display: none;
+  position: absolute;
+  z-index: 25;
+  top: -38px;
+  left: 14%;
+  width: 108px;
+  height: 108px;
+  overflow: visible;
+  filter: drop-shadow(0 5px 0 var(--mj-line));
+}
+@media (min-width: 768px){
+:where(html[data-design='mj']) .mj-stamp { display: block; }
+}
+:where(html[data-design='mj']) .mj-stamp-bg { fill: var(--mj-yellow); stroke: var(--mj-line); stroke-width: 3; }
+:where(html[data-design='mj']) .mj-stamp-text { font-size: 11px; font-weight: 900; fill: var(--mj-ink); text-anchor: middle; }
+:where(html[data-design='mj']) .mj-stamp-spin { transform-origin: 60px 60px; animation: mj-spin 20s linear infinite; }
+:where(html[data-design='mj']) .mj-stamp-star { fill: var(--mj-pink); stroke: var(--mj-line); stroke-width: 2.5; stroke-linejoin: round; }
+@keyframes mj-spin{ to { transform: rotate(360deg); } }
+:where(html[data-design='mj']) .mj-s-nofill { fill: none; stroke: var(--mj-pink); stroke-width: 4; }
+:where(html[data-design='mj']) .mj-pos-g { top: 46%; right: 1.5%; width: 44px; }
+:where(html[data-design='mj']) .mj-pos-h { top: 6%; right: 30%; width: 34px; }
+:where(html[data-design='mj']) .mj-pos-i { bottom: 30%; left: 1%; width: 46px; }
+:where(html[data-design='mj']) .mj-pos-j { bottom: 4%; left: 30%; width: 90px; }
+@media (max-width: 767px){
+:where(html[data-design='mj']) .mj-pos-g,
+:where(html[data-design='mj']) .mj-pos-h,
+:where(html[data-design='mj']) .mj-pos-i,
+:where(html[data-design='mj']) .mj-pos-j { display: none; }
+}
+@media (prefers-reduced-motion: reduce){
+:where(html[data-design='mj']) [role='progressbar'] > div,
+:where(html[data-design='mj']) [class*='bg-gradient-to-l'][class*='from-accent-500'][class*='to-accent-700'],
+:where(html[data-design='mj']) .mj-stamp-spin,
+:where(html[data-design='mj']) .admin-hero::before { animation: none; }
+}
+
+/* ---------- قائمة حساب الطالب (الهيدر) ---------- */
+:where(html[data-design='mj']) .user-menu-panel {
+  border: 2.5px solid var(--mj-line);
+  border-radius: 22px;
+  box-shadow: var(--mj-hl), 0 5px 0 var(--mj-line);
+}
+:where(html[data-design='mj']) .user-menu-item {
+  border-radius: 14px;
+}
+:where(html[data-design='mj']) .user-menu-trigger:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ---------- شريط الإعلان: الارتفاع (تصميم مطابق للمرجع) ---------- */
+:root { --promo-bar-h: 68px; }
+@media (min-width: 768px) {
+  :root { --promo-bar-h: 92px; }
+}
+html:where([data-design='mj']) { --brand-mark: var(--mj-yellow); --brand-dot: var(--mj-pink); }
+
+/* ---------- أداء: إيقاف الحركات المستمرة على الموبايل والأجهزة اللمسية ---------- */
+@media (max-width: 767px), (pointer: coarse) {
+  .animate-float,
+  .animate-float-slow,
+  .promo-badge,
+  .flame-flicker,
+  .mj-bob,
+  .mj-bob-2,
+  .mj-bob-3,
+  .mj-stamp-spin,
+  .occ-swing,
+  .occ-sway,
+  .occ-twinkle,
+  .occ-float {
+    animation: none !important;
+  }
+  :where(html[data-design='mj']) button[data-variant='primary'],
+  :where(html[data-design='mj']) .surface-card {
+    transition-duration: 0.12s;
+  }
+  :where(html[data-design='mj']) .surface-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- الموبايل: منع أي تمرير أفقي وحماية الشاشات الضيقة ---------- */
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 380px) {
+  header[data-site-header] { inset-inline: 0.375rem; }
+}
+
+
+/* =====================================================================
+   تحسينات (1) الوضع الداكن  (5) الأداء  (6) تقليل الدوران
+   ===================================================================== */
+
+/* (1) الوضع الداكن: حلقة فاتحة رفيعة حوالين البطاقات والنوافذ عشان الستيكر يبان */
+html:where([data-design='mj']).dark .surface-card,
+html:where([data-design='mj']).dark .panel,
+html:where([data-design='mj']).dark [role='dialog'] {
+  box-shadow: var(--mj-hl), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 0 var(--mj-line);
+}
+
+/* (6) الدوران للعناصر الصغيرة بس: البطاقات الكبيرة بتفضل مستقيمة */
+:where(html[data-design='mj']) .surface-card:hover { transform: translateY(-6px); }
+
+/* (5) أداء: بلور أقل للبقع الضبابية الكبيرة (التكلفة بتزيد مع نصف قطر البلور) */
+[class*='blur-[90px]'],
+[class*='blur-[100px]'],
+[class*='blur-[110px]'] {
+  filter: blur(54px) !important;
+}
+/* (5) أداء: الحركة بتتوقف للعناصر اللي برا الشاشة (OffscreenAnimationPause بيضيف الكلاس ده) */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+
+/* =====================================================================
+   لوحة المدير — تحسين القائمة الجانبية + تخفيف السطوع في الوضع الداكن
+   ===================================================================== */
+:where(html[data-design='mj']) .admin-nav-link { border-width: 2px; padding-block: 0.55rem; }
+:where(html[data-design='mj']) .admin-group + .admin-group { border-top: 2px dashed var(--glass-white-10); }
+:where(html[data-design='mj']) .admin-group-title { color: var(--color-text-muted); }
+:where(html[data-design='mj']) .admin-brand { border-bottom: 2px dashed var(--glass-white-15); }
+:where(html[data-design='mj']) .admin-sidebar-footer { border-top: 2px dashed var(--glass-white-15); }
+
+html.dark:where([data-design='mj']) .admin-shell {
+  --mj-yellow: #c9a756;
+  --mj-line: #4f4287;
+  --mj-edge-s: #7d5d12;
+}
+/* خلفية وهالات أهدأ */
+html.dark:where([data-design='mj']) .admin-shell {
+  background:
+    radial-gradient(rgba(207, 200, 227, 0.045) 1.3px, transparent 1.3px) 0 0 / 28px 28px,
+    radial-gradient(900px circle at 0% 0%, rgba(220, 140, 168, 0.07), transparent 55%),
+    radial-gradient(800px circle at 100% 100%, rgba(127, 105, 189, 0.12), transparent 55%),
+    var(--color-bg-end);
+}
+/* القائمة: خلفية أغمق وعنصر نشط غير مبهر */
+html.dark:where([data-design='mj']) .admin-sidebar { background: #0f0d1b; }
+html.dark:where([data-design='mj']) .admin-nav-link { color: #bfb8d6; }
+html.dark:where([data-design='mj']) .admin-nav-link:hover {
+  color: #ece8f6;
+  background: color-mix(in srgb, var(--color-orange-400) 14%, transparent);
+}
+html.dark:where([data-design='mj']) .admin-nav-link.is-active {
+  color: #f3efe0;
+  background: color-mix(in srgb, #c9a756 24%, #171526);
+  border-color: color-mix(in srgb, #c9a756 70%, transparent);
+  box-shadow: inset -3px 0 0 #c9a756;
+}
+html.dark:where([data-design='mj']) .admin-chip { color: #bfb8d6; }
+html.dark:where([data-design='mj']) .admin-chip.is-active {
+  color: #f3efe0;
+  background: color-mix(in srgb, #c9a756 26%, #171526);
+  border-color: #c9a756;
+}
+html.dark:where([data-design='mj']) .admin-sidebar .admin-brand-icon {
+  background-color: #c9a756;
+  border-color: #14112a;
+}
+/* الجداول والبطاقات */
+html.dark:where([data-design='mj']) .admin-shell tbody tr:nth-child(even) td { background: rgba(207, 200, 227, 0.035); }
+html.dark:where([data-design='mj']) .admin-shell tbody tr:hover td { background: rgba(201, 167, 86, 0.08); }
+html.dark:where([data-design='mj']) .admin-hero {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 167, 86, 0.14), transparent 48%),
+    radial-gradient(circle at 0% 100%, rgba(220, 140, 168, 0.12), transparent 52%),
+    var(--color-bg-secondary);
+}
+html.dark:where([data-design='mj']) .admin-hero::before { opacity: 0.8; }
+html.dark:where([data-design='mj']) .admin-shell .surface-card,
+html.dark:where([data-design='mj']) .admin-shell .panel { outline-color: color-mix(in srgb, var(--mj-stitch) 22%, transparent); }
+/* الأزرار الرئيسية الصفراء داخل الإدارة */
+html.dark:where([data-design='mj']) .admin-shell button:not([data-variant])[class*='bg-accent-500'],
+html.dark:where([data-design='mj']) .admin-shell a:not([data-variant])[class*='bg-accent-500'] {
+  background-color: #c9a756;
+  color: #1c1630;
+}
+html.dark:where([data-design='mj']) .admin-main { color-scheme: dark; }
+
+/* ============================================================
+   خلفية الهيرو (المكتب الليلي) — تُفعَّل من لوحة المدير
+   الكلاس mj-hero--scene يُضاف من الصفحة الرئيسية فقط عند التفعيل
+   ============================================================ */
+.mj-hero--scene {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #150d38;
+  --color-text-primary: #f4f0ff;
+  --color-text-secondary: #d8d0f0;
+  --color-text-muted: #b9aee0;
+  --mj-line: #7a62d6;
+  --mj-edge-b: #7a62d6;
+  --mj-edge-s: #4b3a99;
+}
+.mj-hero--scene .hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.mj-hero--scene .hero-scene-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* تعتيم متدرّج خلف النص (يمين) لضمان وضوح القراءة */
+.mj-hero--scene .hero-scene-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to left, rgba(12, 7, 34, 0.72) 0%, rgba(12, 7, 34, 0.4) 45%, rgba(12, 7, 34, 0.08) 75%),
+    linear-gradient(to bottom, rgba(12, 7, 34, 0.25), transparent 30%, rgba(12, 7, 34, 0.45));
+}
+@media (max-width: 767px) {
+  .mj-hero--scene .hero-scene-shade { background: rgba(12, 7, 34, 0.62); }
+}
+/* ألوان عنوان الهيرو فوق الخلفية الداكنة (مثل التصميم المرجعي) */
+:where(html[data-design='mj']) .mj-hero--scene h1 .hw-0 { color: #c8bbee; }
+:where(html[data-design='mj']) .mj-hero--scene h1 .hw-1 { color: #f0a6cc; }
+:where(html[data-design='mj']) .mj-hero--scene h1 .hw-2 {
+  color: var(--mj-yellow);
+  -webkit-text-stroke: 7px #2a1a66;
+  text-shadow: 0 5px 0 #2a1a66;
+}
+:where(html[data-design='mj']) .mj-hero--scene h1 .hw-3 { color: #ffffff; }
+html:where([data-design='mj']).dark .mj-hero--scene h1 .hw-0 { color: #c8bbee; }
+html:where([data-design='mj']).dark .mj-hero--scene h1 .hw-1 { color: #f0a6cc; }
+html:where([data-design='mj']).dark .mj-hero--scene h1 .hw-3 { color: #ffffff; }
+.mj-hero--scene .kicker { color: #2e2744; }
+/* بطاقات عائمة وإطار الصورة: حدود بنفسجية بدل الداكنة */
+.mj-hero--scene [class*='border-white/40'] { border-color: #7a62d6; box-shadow: 0 10px 0 #4b3a99; }
+.mj-hero--scene .animate-float,
+.mj-hero--scene .animate-float-slow { border-color: #7a62d6; box-shadow: 0 5px 0 #4b3a99; }
+/* وميض النجوم — حركة واحدة هادئة، وتتوقف مع تقليل الحركة */
+.mj-hero--scene .hero-stars circle { animation: hero-twinkle 4s ease-in-out infinite; }
+.mj-hero--scene .hero-stars circle:nth-child(2n) { animation-delay: 1.3s; }
+.mj-hero--scene .hero-stars circle:nth-child(3n) { animation-delay: 2.4s; }
+@keyframes hero-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mj-hero--scene .hero-stars circle { animation: none; }
+}
+
+/* =====================================================================
+   إصلاحات تباين الوضع الداكن — نصوص فاتحة فوق خلفيات فاتحة (كانت تختفي)
+   السبب: قواعد الداكن تفرض لوناً فاتحاً (#c8bbee / #fff) بخصوصية أعلى
+   من قواعد الستيكرز (أصفر/أبيض) التي تحتاج حبراً غامقاً.
+   ===================================================================== */
+
+/* 1) عناصر خلفيتها بيضاء ثابتة (زر CTA، زر تشغيل الفيديو): حبر غامق بدل .text-accent الفاتح */
+html:where([data-design='mj']):root.dark :is(.bg-white, .bg-white\/90)[class*='text-accent'],
+html:where([data-design='mj']):root.dark :is(.bg-white, .bg-white\/90)[class*='text-accent'] svg {
+  color: var(--mj-ink);
+}
+
+/* 2) أزرار الإدارة الذهبية: أيقونات/نصوص داخلية كانت تُفرض بيضاء على الذهبي (2.2:1)
+      → ترث الحبر الغامق من الزر نفسه (فاتح + داكن) */
+html:where([data-design='mj']) .admin-shell :is(button, a):not([data-variant])[class*='bg-accent-500']:not(:disabled) * {
+  color: inherit;
+}
+
+/* 3) حالات hover: مقياس orange-600+ بنفسجي غامق لا يتبدل في الداكن (تباين 2:1) */
+html:where([data-design='mj']):root.dark :is(
+  .hover\:text-accent:hover,
+  .hover\:text-accent-500:hover,
+  .hover\:text-accent-600:hover,
+  .hover\:text-accent-700:hover,
+  .group:hover .group-hover\:text-accent,
+  .group:hover .group-hover\:text-accent-500,
+  .group:hover .group-hover\:text-accent-600,
+  .group:hover .group-hover\:text-accent-700
+) {
+  color: #c8bbee;
+}
+
+/* 4) الأزرار ذات hover:text-white + text-accent (مثل outline): النص أبيض عند hover */
+html:where([data-design='mj']):root.dark [class*='hover:text-white'][class*='text-accent']:hover:not(:disabled) {
+  color: #fff;
+}
+
+
+/* =====================================================================
+   تحسينات التباين وإمكانية الوصول (WCAG 2.1 AA)
+   كل القواعد هنا مضافة في آخر الملف عمدًا لتتغلّب على القواعد السابقة
+   ===================================================================== */
+
+/* 1) ألوان الحالات: success/warning/error/info معرّفة كأرقام ثابتة فاتحة
+      (#34D399 / #FBBF24 / #F87171) ومناسبة للداكن فقط؛ على الخلفية الفاتحة
+      كان تباينها ~1.6–2.8:1. نغمق درجاتها في الوضع الفاتح فقط (≥ 5:1). */
+html:where([data-design='mj']):root:not(.dark) .text-error   { color: #b42318; }
+html:where([data-design='mj']):root:not(.dark) .text-success { color: #0f6b3d; }
+html:where([data-design='mj']):root:not(.dark) .text-warning { color: #8a4b08; }
+html:where([data-design='mj']):root:not(.dark) .text-info    { color: #1d4ed8; }
+html:where([data-design='mj']):root:not(.dark) .text-error\/70 { color: color-mix(in srgb, #b42318 85%, transparent); }
+
+/* 2) النص بلون الأكسنت (211 استخدام): orange-500 كان 4.0:1 على الفاتح → orange-600 (5.8:1) */
+html:where([data-design='mj']):root:not(.dark) .text-accent,
+html:where([data-design='mj']):root:not(.dark) .text-accent-500 {
+  color: var(--color-orange-600);
+}
+
+/* 3) النص غير الفعّال لا يُستخدم كنص معلومات — نرفعه لحد 3.9:1 (فاتح) و5.5:1 (داكن) عبر المتغيرات أعلاه */
+
+/* 4) رابط «تخطّي إلى المحتوى» (يظهر فقط عند التنقل بلوحة المفاتيح) */
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 10000;
+  padding: 0.7rem 1.1rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  background: var(--mj-yellow);
+  color: var(--mj-ink);
+  border: 2.5px solid var(--mj-edge-b);
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content:focus { outline: none; }
+
+/* 4.1) حلقة تركيز واضحة لحقول الإدخال (قاعدة الحقول القديمة كانت تلغي الـ outline وتعتمد على ظل أصفر ضعيف) */
+html:where([data-design='mj']) :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 2px;
+}
+
+/* 5) قراءة أريح: تفاصيل الخط والنص */
+:where(html[data-design='mj']) body {
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:where(html[data-design='mj']) :is(h1, h2, h3) { text-wrap: balance; line-height: 1.35; }
+:where(html[data-design='mj']) p { text-wrap: pretty; }
+html { scroll-padding-top: calc(96px + var(--promo-h, 0px)); } /* لا يختفي العنوان تحت الهيدر الثابت عند الانتقال لـ #anchor */
+
+/* 6) أهداف لمس مريحة (≥ 44px) للأزرار والحقول على الموبايل */
+@media (pointer: coarse) {
+  :where(html[data-design='mj']) :is(button, [role='button'], select, input:not([type='checkbox']):not([type='radio']):not([type='range'])) {
+    min-height: 44px;
+  }
+}
+
+/* 7) الروابط داخل النصوص الطويلة (المقالات/السياسات) لا تعتمد على اللون وحده */
+:where(html[data-design='mj']) :is(.prose, .article-prose, .legal-content) a:not([class*='btn']) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+/* 8) الأقسام المميّزة بالإطار الذهبي/البنفسجي: الإطار صار ≥ 3:1 في الداكن (انظر --mj-line) */
+
+/* 9) وضع التباين العالي في النظام (Windows High Contrast / forced-colors) */
+@media (forced-colors: active) {
+  :where(html[data-design='mj']) :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
+  :where(html[data-design='mj']) button[data-variant] { border: 2px solid ButtonText; }
+}
+
+/* 10) مستخدمو «تقليل الحركة»: نوقف الحركات الزخرفية والانتقالات الطويلة */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

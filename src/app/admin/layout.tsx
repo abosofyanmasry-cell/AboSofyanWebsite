@@ -3,7 +3,7 @@
 import { useState, useEffect, ReactNode } from 'react';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
-import { verifyAdminPasskey } from '@/actions/admin';
+import { verifyAdminPasskey, isAdminDeviceTrusted, forgetAdminDevice } from '@/actions/admin';
 import { getAdminAccessInfo } from '@/actions/site-content';
 import { getMyAccessibleGames } from '@/actions/games';
 import { AdminContext } from '@/lib/admin-context';
@@ -74,6 +74,8 @@ const baseGroups: NavGroup[] = [
     items: [
       { href: '/admin/users', label: 'المستخدمين', icon: Users },
       { href: '/admin/students', label: 'الطلاب والدورات', icon: GraduationCap },
+      { href: '/admin/insights', label: 'المتابعة والأجهزة', icon: ListChecks },
+      { href: '/staff/questions', label: 'أسئلة تنتظر الرد', icon: MessageSquare },
     ],
   },
 ];
@@ -125,9 +127,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const stored = sessionStorage.getItem(ADMIN_UNLOCK_KEY);
-      if (stored === 'true') setUnlocked(true);
+      if (stored === 'true') {
+        setUnlocked(true);
+        setInit(true);
+        return;
+      }
     }
-    setInit(true);
+    isAdminDeviceTrusted()
+      .then((ok) => ok && setUnlocked(true))
+      .catch(() => {})
+      .finally(() => setInit(true));
   }, []);
 
   useEffect(() => {
@@ -161,6 +170,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   };
 
   const handleLock = () => {
+    forgetAdminDevice().catch(() => {});
     setUnlocked(false);
     if (typeof window !== 'undefined') {
       sessionStorage.removeItem(ADMIN_UNLOCK_KEY);

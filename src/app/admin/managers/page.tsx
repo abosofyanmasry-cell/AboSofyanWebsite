@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react';
 import { getManagers, addManager, removeManager, getChatTrainerOptions, setChatTrainer, type ManagerDTO, type ChatTrainerOptionDTO } from '@/actions/managers';
 import { isCurrentUserOwner } from '@/actions/site-content';
 import { Button } from '@/components/ui';
+import { ManagersTrust } from '@/components/features/ManagersTrust';
 import { UserCog, Plus, Trash2, ShieldAlert, MessageCircle, Check } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
 
@@ -85,6 +86,7 @@ export default function AdminManagersPage() {
 
   return (
     <div className="max-w-2xl">
+      <ManagersTrust />
       <div className="flex items-center gap-2 mb-2">
         <UserCog className="w-6 h-6 text-accent" />
         <h1 className="text-2xl font-bold text-text-primary">المدراء</h1>

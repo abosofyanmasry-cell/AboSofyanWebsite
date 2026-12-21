@@ -18,6 +18,7 @@ import { WHATSAPP_NUMBER, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGES } from '@/lib/c
 import { getSiteContent } from '@/actions/site-content';
 import { generateShades } from '@/lib/color-shades';
 import './globals.css';
+import './classic.css';
 import './occasions.css';
 import './theme-mujtahid.css'; // الثيم الحديث — هو الثيم الأساسي والوحيد للموقع
 
@@ -113,6 +114,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             __html: `
               (function () {
                 try {
+                  if (localStorage.getItem('design') === 'classic') document.documentElement.setAttribute('data-design', 'classic');
                   var stored = localStorage.getItem('theme');
                   var isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
                   if (isDark) document.documentElement.classList.add('dark');

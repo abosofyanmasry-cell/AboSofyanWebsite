@@ -28,6 +28,9 @@ export interface IUser extends Document {
    * وليس وقت تسجيل الدخول فقط.
    */
   lastSeenAt?: Date;
+  adminTrustedDevices?: string[];
+  adminRememberBlocked?: boolean;
+  devices?: { id: string; label?: string; createdAt: Date; lastSeenAt: Date }[];
   createdAt: Date;
   updatedAt: Date;
 }
@@ -43,6 +46,12 @@ const UserSchema = new Schema<IUser>(
     role: { type: String, enum: ['user', 'manager', 'supervisor'], default: 'user' },
     skillRecordCode: { type: String, trim: true },
     lastSeenAt: { type: Date },
+    adminTrustedDevices: { type: [String], default: [] },
+    adminRememberBlocked: { type: Boolean, default: false },
+    devices: {
+      type: [{ _id: false, id: String, label: String, createdAt: Date, lastSeenAt: Date }],
+      default: [],
+    },
   },
   { timestamps: true }
 );

@@ -1,0 +1,209 @@
+/* التصميم الكلاسيكي: مولّد من globals.css القديم، ويعمل فقط عند اختياره */
+/* === PRIMITIVE TOKENS === */
+html[data-design="classic"] {
+    /* ── Light Surface (Background family) ── */
+
+    /* ── Orange Accent (Primary) ── */
+
+    /* ── Navy Secondary (deep / indigo) ── */
+
+    /* ── Surface / Background Primitives (Light theme) ── */
+
+    /* ── Text Primitives ── */
+
+    /* ── Glass Primitives (light theme - subtle dark overlays for borders) ── */
+
+    /* ── Status ── */
+
+    /* ── Overlay ── */
+
+    /* ── Spacing ── */
+
+    /* ── Typography ── */
+
+    /* ── Border Radius ── */
+
+    /* ── Shadows ── */
+
+    /* ── Blur ── */
+
+    /* ── Duration ── */
+
+    /* ── Z-Index ── */
+  }
+/* === DARK THEME OVERRIDES === */
+/* بتتفعّل بإضافة class="dark" على <html> (يتحكم فيها ThemeProvider) */
+html[data-design="classic"].dark {
+    color-scheme: dark;
+    /* ── Surface / Background ── */
+
+    /* ── Text (light on dark bg) ── */
+
+    /* ── Glass Primitives (dark theme - subtle light overlays) ── */
+
+    /* ── Status (slightly muted for dark bg) ── */
+
+    /* ── Overlay ── */
+
+    /* ── Shadows (softer on dark bg) ── */
+  }
+
+/* === SCROLL OFFSET FOR FIXED HEADER === */
+html[data-design="classic"] {
+  scroll-padding-top: 80px;
+}
+
+/* === GRID SYSTEM === */
+html[data-design="classic"] .container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-inline, 1.5rem);
+    padding-right: var(--spacing-inline, 1.5rem);
+  }
+@media (max-width: 768px) {
+    html[data-design="classic"] .container {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+html[data-design="classic"] .section {
+    padding: var(--spacing-section, 4rem) 0;
+  }
+html[data-design="classic"] .section-sm {
+    padding: var(--spacing-section-sm, 2.5rem) 0;
+  }
+html[data-design="classic"] .section-lg {
+    padding: var(--spacing-section-lg, 6rem) 0;
+  }
+html[data-design="classic"] .grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+html[data-design="classic"] .grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+html[data-design="classic"] .grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+@media (max-width: 768px) {
+    html[data-design="classic"] .grid--2,
+    html[data-design="classic"] .grid--3,
+    html[data-design="classic"] .grid--4 {
+      grid-template-columns: 1fr;
+    }
+  }
+@media (min-width: 769px) and (max-width: 1024px) {
+    html[data-design="classic"] .grid--3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    html[data-design="classic"] .grid--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+/* === GLASS UTILITIES (light theme → solid soft white surfaces) === */
+html[data-design="classic"] .glass {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--glass-white-15);
+    box-shadow: var(--shadow-md);
+  }
+html[data-design="classic"] .glass-elevated {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--glass-white-20);
+    box-shadow: var(--shadow-lg);
+  }
+html[data-design="classic"] .glass-subtle {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--glass-white-10);
+  }
+html[data-design="classic"] .text-gradient-accent {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, var(--color-orange-500), var(--color-navy-900));
+  }
+html[data-design="classic"] .bg-page-gradient {
+    background: linear-gradient(180deg, var(--color-bg-gradient-start), var(--color-bg-gradient-end));
+  }
+html[data-design="classic"] .focus-ring {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-bg-default),
+      0 0 0 4px var(--color-orange-500);
+  }
+
+/* === RTL BASE === */
+html[data-design="classic"] {
+    scroll-behavior: smooth;
+  }
+html[data-design="classic"] body {
+    background: var(--color-bg-default);
+    color: var(--color-text-primary);
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif;
+    min-height: 100vh;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+html[data-design="classic"] ::selection {
+    background: rgba(249, 115, 22, 0.25);
+    color: var(--color-text-primary);
+  }
+/* Focus ring for all interactive elements */
+html[data-design="classic"] *:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-bg-default),
+      0 0 0 4px var(--color-orange-500);
+    border-radius: inherit;
+  }
+
+/* === CUSTOM SCROLLBAR === */
+html[data-design="classic"] .thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-white-20) transparent;
+}
+html[data-design="classic"] .thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+html[data-design="classic"] .thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-design="classic"] .thin-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--glass-white-20);
+  border-radius: 999px;
+}
+html[data-design="classic"] .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--glass-white-60);
+}
+
+/* === SKELETON SHIMMER ANIMATION === */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce) {
+  html[data-design="classic"] *,
+  html[data-design="classic"] *::before,
+  html[data-design="classic"] *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

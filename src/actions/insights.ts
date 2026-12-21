@@ -126,7 +126,7 @@ export async function manageDevices(email: string, reset = false) {
     return { error: 'الحساب غير موجود' };
   }
   await connectToDatabase();
-  if (reset) await User.updateOne({ email: target }, { $set: { devices: [] } });
+  if (reset) await User.updateOne({ email: target }, { $set: { devices: [], adminTrustedDevices: [] } });
   const user = (await User.findOne({ email: target }).select('devices').lean()) as {
     devices?: { label?: string; lastSeenAt: Date }[];
   } | null;

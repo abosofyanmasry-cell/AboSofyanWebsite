@@ -36,7 +36,7 @@ const amiri = Amiri({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   // مطلوب لتحويل مسار صورة المشاركة إلى رابط كامل (og:image لازم يكون رابط مطلق)
   metadataBase: new URL(SITE_URL),
   title: {
@@ -55,9 +55,6 @@ export const metadata: Metadata = {
     'brand malabes',
     'clothing brand',
   ],
-  icons: {
-    icon: '/images/icons/favicon.svg',
-  },
   openGraph: {
     title: `${SITE_NAME} — خبير براندات الملابس والتسويق الرقمي`,
     description:
@@ -72,6 +69,13 @@ export const metadata: Metadata = {
     images: DEFAULT_OG_IMAGES,
   },
 };
+
+// أيقونة التبويب: الشعار المرفوع من لوحة المدير، وإلا شعار الموقع
+export async function generateMetadata(): Promise<Metadata> {
+  const { header } = await getSiteContent();
+  const logo = header.brandImage || header.brandImageDark || '/images/icons/icon.png';
+  return { ...baseMetadata, icons: { icon: logo, shortcut: logo, apple: logo } };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getSiteContent();

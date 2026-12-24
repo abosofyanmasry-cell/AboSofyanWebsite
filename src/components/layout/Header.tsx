@@ -36,6 +36,8 @@ function Header({
   isLoadingAuth,
   userName,
   userAvatar,
+  brandImage,
+  brandImageDark,
   onLoginClick,
   onMobileMenuToggle,
 }: HeaderProps) {
@@ -84,7 +86,7 @@ function Header({
           aria-label="أبو سفيان — الصفحة الرئيسية"
           className="flex items-center min-w-0 flex-1 md:flex-initial px-1.5 py-1 md:px-2"
         >
-          <BrandLogo />
+          <BrandLogo image={brandImage} imageDark={brandImageDark} />
         </Link>
 
         {/* Nav links — center */}

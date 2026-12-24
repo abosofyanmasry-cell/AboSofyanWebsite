@@ -1,39 +1,33 @@
 // ============================================================
-// BrandLogo — شعار «أبو سفيان» (علامة علّاقة ملابس صفراء + اسم بخط عريض)
-// SVG مضمّن (بدون طلب شبكة) ويتبع ألوان الثيم فاتح/داكن تلقائيًا
+// BrandLogo — الشعار المرفوع من لوحة المدير، وإلا شعار الموقع (AS)
 // ============================================================
 
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-export function BrandLogo({ className }: { className?: string }) {
+interface BrandLogoProps {
+  className?: string;
+  image?: string;
+  imageDark?: string;
+}
+
+export function BrandLogo({ className, image, imageDark }: BrandLogoProps) {
+  const custom = image || imageDark;
+
+  if (custom) {
+    const imgClass = 'h-9 w-auto max-w-[170px] object-contain md:h-11';
+    return (
+      <span className={cn('brand-logo inline-flex items-center', className)}>
+        <img src={image || imageDark} alt="أبو سفيان" className={cn(imgClass, 'dark:hidden')} />
+        <img src={imageDark || image} alt="أبو سفيان" className={cn(imgClass, 'hidden dark:block')} />
+      </span>
+    );
+  }
+
   return (
     <span className={cn('brand-logo inline-flex items-center gap-2.5', className)} dir="rtl">
-      <svg
-        viewBox="0 0 44 44"
-        className="h-8 w-8 shrink-0 md:h-9 md:w-9"
-        fill="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {/* علّاقة */}
-        <path
-          d="M22 17c0-3.2 4.6-3.6 4.6-8.2C26.6 5.2 21.6 4.2 19.6 7.4"
-          stroke="var(--brand-mark, #E9B93B)"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M22 17 5.6 28.6c-2.2 1.6-1.2 4.6 1.6 4.6h29.6c2.8 0 3.8-3 1.6-4.6L22 17Z"
-          stroke="var(--brand-mark, #E9B93B)"
-          strokeWidth="3.6"
-          strokeLinejoin="round"
-        />
-        {/* خيط/غرزة */}
-        <path d="M11 29.4h22" stroke="var(--brand-mark, #E9B93B)" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="1 4.2" />
-        {/* نقطة (مثل نقطة الـ i في الشعار المرجعي) */}
-        <circle cx="35.5" cy="9" r="3.2" fill="var(--brand-dot, #D9839F)" />
-      </svg>
+      <img src="/images/icons/favicon.svg" alt="" className="h-9 w-9 shrink-0 md:h-11 md:w-11" />
       <span className="flex min-w-0 flex-col gap-0.5">
         <span className="whitespace-nowrap pb-[3px] pt-[4px] text-[1.1rem] font-black leading-[1.55] tracking-tight text-[var(--color-accent-text)] md:text-[1.35rem]">
           أبو سفيان

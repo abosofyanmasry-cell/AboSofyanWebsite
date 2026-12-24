@@ -16,7 +16,7 @@ import { OccasionHeaderDecor, OccasionAmbient } from '@/components/occasion/Occa
 import { ToastProvider } from '@/components/ui/Toast';
 import { WHATSAPP_NUMBER, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGES } from '@/lib/constants';
 import { getSiteContent } from '@/actions/site-content';
-import { generateShades } from '@/lib/color-shades';
+import { buildThemeCss } from '@/lib/theme-css';
 import './globals.css';
 import './classic.css';
 import './occasions.css';
@@ -75,32 +75,8 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getSiteContent();
-  // لو المدير اختار ألوان مخصصة، نولّد منها درجات (50-900) ونعمل override
-  // لمتغيرات الـ CSS الأساسية، عشان كل الموقع يتلوّن بيها فورًا من غير ريبيلد
-  const themeOverrideCss = (() => {
-    // نقبل فقط HEX صريح (#rrggbb) — يمنع حقن CSS/HTML داخل وسم <style> عبر قيمة اللون
-    const HEX = /^#[0-9a-fA-F]{6}$/;
-    const raw = content.theme || {};
-    const accentColor = raw.accentColor && HEX.test(raw.accentColor) ? raw.accentColor : undefined;
-    const navyColor = raw.navyColor && HEX.test(raw.navyColor) ? raw.navyColor : undefined;
-    if (!accentColor && !navyColor) return '';
-
-    const lines: string[] = [':root {'];
-    if (accentColor) {
-      const shades = generateShades(accentColor);
-      for (const [key, hex] of Object.entries(shades)) {
-        lines.push(`--color-orange-${key}: ${hex};`);
-      }
-    }
-    if (navyColor) {
-      const shades = generateShades(navyColor);
-      for (const [key, hex] of Object.entries(shades)) {
-        lines.push(`--color-navy-${key}: ${hex};`);
-      }
-    }
-    lines.push('}');
-    return lines.join('\n');
-  })();
+  // ألوان المدير المخصصة (إن وُجدت)
+  const themeOverrideCss = buildThemeCss(content.theme);
 
   return (
     <html dir="rtl" lang="ar" data-design={content.theme?.design === 'classic' ? 'classic' : 'mj'} suppressHydrationWarning>

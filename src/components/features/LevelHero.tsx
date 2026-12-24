@@ -59,7 +59,7 @@ export function LevelHero({
       aria-label="مستواك ونقاطك"
     >
       {/* زخارف */}
-      <span aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-orange-500/25 blur-3xl" />
+      <span aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-accent-500/25 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 right-10 h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
       <span
         aria-hidden="true"
@@ -74,7 +74,7 @@ export function LevelHero({
             <defs>
               <linearGradient id={`lvl-${gid}`} x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#fdba74" />
-                <stop offset="100%" stopColor="#f97316" />
+                <stop offset="100%" stopColor="var(--color-orange-500)" />
               </linearGradient>
             </defs>
             <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={stroke} />
@@ -96,10 +96,10 @@ export function LevelHero({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={avatar} alt={name || ''} className="h-full w-full object-cover" />
             ) : (
-              <Icon className="h-10 w-10 text-orange-300" aria-hidden="true" />
+              <Icon className="h-10 w-10 text-accent-300" aria-hidden="true" />
             )}
           </span>
-          <span className="absolute -bottom-1 left-1/2 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-orange-600 shadow-lg ring-2 ring-[#1e1b4b]">
+          <span className="absolute -bottom-1 left-1/2 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg ring-2 ring-[#1e1b4b]">
             <Icon className="h-4 w-4 text-white" aria-hidden="true" />
           </span>
         </div>
@@ -112,14 +112,14 @@ export function LevelHero({
           </div>
 
           <div className="flex items-baseline justify-center gap-2 sm:justify-start">
-            <b className="text-4xl font-black tabular-nums text-orange-300">{points.toLocaleString('ar-EG')}</b>
+            <b className="text-4xl font-black tabular-nums text-accent-300">{points.toLocaleString('ar-EG')}</b>
             <span className="text-sm font-semibold text-white/70">نقطة</span>
           </div>
 
           <div>
             <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/15" aria-hidden="true">
               <div
-                className="h-full rounded-full bg-gradient-to-l from-orange-300 to-orange-500 transition-[width] duration-700"
+                className="h-full rounded-full bg-gradient-to-l from-accent-300 to-accent-500 transition-[width] duration-700"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -137,14 +137,14 @@ export function LevelHero({
           <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             {rank !== undefined && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold ring-1 ring-white/15">
-                <TrendingUp className="h-3.5 w-3.5 text-orange-300" aria-hidden="true" />
+                <TrendingUp className="h-3.5 w-3.5 text-accent-300" aria-hidden="true" />
                 الترتيب #{rank}
                 {totalStudents ? <span className="font-medium text-white/60">من {totalStudents}</span> : null}
               </span>
             )}
             {streak !== undefined && (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold ring-1 ring-white/15">
-                <Flame className={`h-3.5 w-3.5 ${streak > 0 ? 'text-orange-300' : 'text-white/40'}`} aria-hidden="true" />
+                <Flame className={`h-3.5 w-3.5 ${streak > 0 ? 'text-accent-300' : 'text-white/40'}`} aria-hidden="true" />
                 {streak > 0 ? `${daysLabel(streak)} متتالية` : 'لا توجد سلسلة بعد'}
               </span>
             )}
